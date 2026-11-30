@@ -11,12 +11,10 @@ export async function getUpcomingGamesService() {
     return data;
 };
 
-export async function getMyPastGamesService(playerId) {
+export async function getPastGamesService() {
     const { data, error } = await supabase
         .from("games_with_counts")
         .select("*")
-        // .select(`*, game_players!inner (user_id)`)
-        // .eq("game_players.user_id", playerId)
         .lt("started_at", new Date().toISOString());
 
     if (error) throw new Error(error.message);
@@ -46,4 +44,16 @@ export async function createGameService(newGame) {
     if (error) throw error;
 
     return { gameId: data, success: true };
-}
+};
+
+export async function getMyUpcomingService(playerId) {
+    const { data, error } = await supabase
+        .from("games_with_counts")
+        .select("*, game_players!inner(user_id")
+        .eq("game_players.user_id", playerId)
+        .gt("started_at", new Date().toISOString());
+
+    if (error) return error;
+
+    return data;
+};

@@ -1,11 +1,13 @@
+@use "../../../../style/general/variables" as *;
+
 .panel {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 8px;
     padding: 16px 12px;
-    background-color: var(--event-surface);
-    border: 1px solid var(--event-border);
+    background-color: $event-surface;
+    border: 1px solid $event-border;
     border-radius: 12px;
 }
 
@@ -28,12 +30,12 @@
     font-weight: 600;
     font-size: 12px;
     line-height: 16px;
-    color: var(--event-strong);
+    color: $event-strong;
     text-align: center;
 }
 
 .teamWinner {
-    color: var(--event-success);
+    color: $event-success;
 }
 
 .scoreColumn {
@@ -56,9 +58,9 @@
     font-size: 14px;
     line-height: 20px;
     text-align: center;
-    color: var(--event-strong);
-    background-color: var(--event-card-surface);
-    border: 1px solid var(--event-border);
+    color: $event-strong;
+    background-color: $event-card-surface;
+    border: 1px solid $event-border;
     border-radius: 8px;
 }
 
@@ -66,6 +68,6 @@
     font-weight: 400;
     font-size: 11px;
     line-height: 14px;
-    color: var(--event-secondary-text);
+    color: $event-secondary-text;
     text-align: center;
 }

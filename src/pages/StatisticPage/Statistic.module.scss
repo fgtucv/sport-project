@@ -1,3 +1,5 @@
+@use "../../style/general/variables" as *;
+
 .dashboard>div {
     display: flex;
     flex-wrap: wrap;
@@ -7,9 +9,9 @@
 }
 
 .card {
-    background: var(--stat-surface);
+    background: $stat-surface;
     border-radius: 20px;
-    border: var(--stat-card-border) solid 1px;
+    border: $stat-card-border solid 1px;
     padding: 25px;
     display: flex;
     flex-direction: column;
@@ -17,7 +19,7 @@
     flex: 1 1 368px;
     width: min(100%, 368px);
     min-width: 0;
-    box-shadow: 0 8px 24px 0 rgba(15, 23, 42, 0.04);
+    box-shadow: 0 8px 24px 0 rgba($color-slate-900, 0.04);
 }
 
 .dot {
@@ -28,15 +30,15 @@
     flex-shrink: 0;
 
     &.winDot {
-        background-color: var(--stat-success);
+        background-color: $stat-success;
     }
 
     &.drawDot {
-        background-color: var(--stat-draw);
+        background-color: $stat-draw;
     }
 
     &.lossDot {
-        background-color: var(--stat-danger);
+        background-color: $stat-danger;
     }
 }
 
@@ -56,7 +58,7 @@
 .badge {
     display: flex;
     border-radius: 8px;
-    color: var(--stat-danger-dark);
+    color: $stat-danger-dark;
     font-size: 12px;
     font-weight: 600;
     line-height: 18px;
@@ -64,12 +66,12 @@
     justify-content: center;
 
     &Negative {
-        background-color: #ffebee;
-        color: #d32f2f;
+        background-color: $stat-badge-danger-bg;
+        color: $stat-badge-danger-text;
     }
 
     &Positive {
-        background-color: #e8f5e9;
-        color: #2e7d32;
+        background-color: $stat-badge-success-bg;
+        color: $stat-badge-success-text;
     }
 }

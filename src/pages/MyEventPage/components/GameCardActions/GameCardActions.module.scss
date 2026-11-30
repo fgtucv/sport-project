@@ -1,3 +1,5 @@
+@use "../../../../style/general/variables" as *;
+
 .actions {
     display: flex;
     gap: 8px;
@@ -12,13 +14,13 @@
     font-weight: 600;
     font-size: 14px;
     line-height: 20px;
-    color: var(--event-strong);
-    background-color: var(--event-surface);
+    color: $event-strong;
+    background-color: $event-surface;
     border-radius: 8px;
     transition: background-color 0.2s;
 
     &:hover {
-        background-color: var(--event-neutral-surface);
+        background-color: $event-neutral-surface;
     }
 }
 
@@ -29,9 +31,9 @@
     justify-content: center;
     width: 40px;
     height: 40px;
-    color: var(--event-danger);
-    background-color: var(--event-danger-surface);
-    border: 1px solid var(--event-danger);
+    color: $event-danger;
+    background-color: $event-danger-surface;
+    border: 1px solid $event-danger;
     border-radius: 8px;
     transition: opacity 0.2s;
 

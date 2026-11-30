@@ -1,3 +1,5 @@
+@use "../../../../style/general/variables" as *;
+
 .dateItem {
     flex: 1 0 52px;
     min-width: 52px;
@@ -8,10 +10,10 @@
     justify-content: center;
     align-items: center;
     gap: 2px;
-    background-color: var(--main-card-surface, #ffffff);
-    border: 1px solid var(--main-border, #eceef0);
+    background-color: $main-card-surface;
+    border: 1px solid $main-border;
     border-radius: 12px;
-    color: var(--main-muted-text, #76777d);
+    color: $main-muted-text;
     user-select: none;
     cursor: pointer;
 
@@ -31,15 +33,15 @@
     font-size: 18px;
     font-weight: 700;
     line-height: 22px;
-    color: var(--main-text, #0f172a);
+    color: $main-text;
 }
 
 .activeDay {
-    background-color: var(--main-accent, #1a4fbf);
-    border-color: var(--main-accent, #1a4fbf);
-    color: #ffffff;
+    background-color: $main-accent;
+    border-color: $main-accent;
+    color: $color-white;
 
     & .dayNumber {
-        color: #ffffff;
+        color: $color-white;
     }
 }

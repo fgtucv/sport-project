@@ -1,3 +1,5 @@
+@use "../../../../style/general/variables" as *;
+
 .stack {
     display: flex;
     align-items: center;
@@ -10,7 +12,7 @@
     height: 36px;
     flex-shrink: 0;
     margin-right: -10px;
-    border: 2px solid var(--event-card-surface);
+    border: 2px solid $event-card-surface;
     border-radius: 50%;
     object-fit: cover;
 }
@@ -21,6 +23,6 @@
     justify-content: center;
     font-weight: 600;
     font-size: 11px;
-    color: #ffffff;
-    background-color: var(--event-strong);
+    color: $color-white;
+    background-color: $event-strong;
 }

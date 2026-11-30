@@ -1,5 +1,7 @@
+@use "../../../../style/general/variables" as *;
+
 .linkMore {
-    color: var(--stat-accent);
+    color: $stat-accent;
     font-size: 12px;
     font-weight: 500;
     line-height: 16px;
@@ -33,14 +35,14 @@
 }
 
 .userName {
-    color: var(--stat-text);
+    color: $stat-text;
     font-size: 12px;
     font-weight: 700;
     line-height: 16px;
 }
 
 .userSubtext {
-    color: var(--stat-muted-text);
+    color: $stat-muted-text;
     font-size: 12px;
     font-weight: 500;
     line-height: 16px;

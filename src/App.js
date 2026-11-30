@@ -8,11 +8,10 @@ import { Toaster } from 'sonner';
 import { setSession } from './redux/slices/authSlice/authSlice.js';
 import { getProfileThunk } from './redux/slices/authSlice/authThunks.js';
 
-import { subscribeToAuthService, SignInService } from './api/services/authService.js';
+import { subscribeToAuthService } from './api/services/authService.js';
 
 import { Layout } from "./components/Layout/Layout.jsx";
 import { LoadingPage } from './pages/LoadingPage/LoadingPage.jsx';
-
 
 const CreateEvent = lazy(() => import("./pages/CreateEventPage/CreateEventPage.jsx"));
 const HomePage = lazy(() => import("./pages/HomePage/HomePage.jsx"));

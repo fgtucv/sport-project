@@ -1,3 +1,5 @@
+@use "../../../../../../style/general/variables" as *;
+
 .gamePlayers {
     display: flex;
     align-items: center;
@@ -14,9 +16,9 @@
 
 .gamePlayersPlaceholder {
     padding: 4px 10px;
-    border: 1px dashed #c6c6cd;
+    border: 1px dashed $color-gray-400;
     border-radius: 999px;
-    color: #76777d;
+    color: $color-gray-500;
     font-size: 11px;
     line-height: 16px;
 }
@@ -26,7 +28,7 @@
     height: 40px;
     margin-right: -8px;
     border-radius: 50%;
-    border: 2px solid #fff;
+    border: 2px solid $color-white;
     box-sizing: border-box;
     overflow: hidden;
 }
@@ -39,7 +41,7 @@
 }
 
 .gamePlayersCount {
-    color: #76777d;
+    color: $color-gray-500;
     font-size: 13px;
     line-height: 20px;
     white-space: nowrap;

@@ -1,16 +1,18 @@
+@use "../../../../style/general/variables" as *;
+
 .cardHeader {
     display: flex;
     justify-content: space-between;
     align-items: center;
 
     .cardTitle {
-        color: var(--stat-text);
+        color: $stat-text;
     }
 }
 
 .yearToggle {
     display: flex;
-    background: var(--stat-soft-surface);
+    background: $stat-soft-surface;
     padding: 4px;
     border-radius: 8px;
 }
@@ -18,15 +20,15 @@
 .toggleBtn {
     padding: 4px 12px;
     border-radius: 8px;
-    color: #000;
+    color: $color-black;
     font-size: 14px;
     font-weight: 400;
     line-height: 20px;
     cursor: pointer;
 
     &.active {
-        background: var(--stat-surface);
-        color: var(--stat-text);
-        box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        background: $stat-surface;
+        color: $stat-text;
+        box-shadow: 0 1px 2px 0 rgba($color-black, 0.05);
     }
 }

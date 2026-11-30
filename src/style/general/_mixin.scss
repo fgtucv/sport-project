@@ -14,7 +14,7 @@
   font: inherit;
   font-size: 15px;
   color: $text;
-  background: #fff;
+  background: $color-white;
   border: 1px solid $border;
   border-radius: 12px;
   outline: none;
@@ -28,4 +28,4 @@
     border-color: $green;
     box-shadow: 0 0 0 4px rgba($green, 0.15);
   }
-}
+} 

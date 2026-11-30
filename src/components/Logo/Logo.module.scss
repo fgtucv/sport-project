@@ -1,3 +1,5 @@
+@use "../../style/general/variables" as *;
+
 .logo {
   align-items: center;
   gap: 8px;
@@ -26,7 +28,7 @@
   font-size: 28px;
   font-weight: 600;
   line-height: 1.05;
-  color: #000000;
+  color: $logo-text;
   letter-spacing: -0.02em;
 }
 
@@ -40,9 +42,9 @@
 }
 
 .blueText {
-  color: #0A66C2;
+  color: $logo-accent-blue;
 }
 
 .goldText {
-  color: #F59E0B;
+  color: $logo-accent-amber;
 }

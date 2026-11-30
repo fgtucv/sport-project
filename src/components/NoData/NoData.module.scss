@@ -1,3 +1,5 @@
+@use "../../style/general/variables" as *;
+
 // @media (max-width: 600px) {}
 
 .noData {
@@ -7,8 +9,8 @@
     align-items: center;
     padding: 64px 0;
     border-radius: 12px;
-    background-color: #ffffff;
-    box-shadow: 0px 10px 15px -3px rgba(0, 0, 0, 0.05);
+    background-color: $nodata-surface;
+    box-shadow: 0px 10px 15px -3px rgba($color-black, 0.05);
     margin-top: 40px;
 }
 
@@ -19,7 +21,7 @@
     width: 80px;
     height: 80px;
     border-radius: 50%;
-    background-color: #D8E2FF;
+    background-color: $nodata-icon-bg;
     margin-bottom: 24px;
 }
 
@@ -30,7 +32,7 @@
     font-size: 24px;
     line-height: 32px;
     letter-spacing: -0.24px;
-    color: #000000;
+    color: $nodata-title;
 }
 
 .noDataText {
@@ -39,7 +41,7 @@
     font-weight: 400;
     font-size: 16px;
     line-height: 24px;
-    color: #45464D;
+    color: $nodata-text;
 }
 
 .noDataActions {
@@ -60,13 +62,13 @@
 }
 
 .primaryBtn {
-    color: #ffffff;
-    background-color: #0058BE;
+    color: $nodata-surface;
+    background-color: $nodata-primary;
 }
 
 .secondaryBtn {
-    color: #0058BE;
-    border: 1.5px #0058BE solid;
+    color: $nodata-primary;
+    border: 1.5px $nodata-primary solid;
 }
 
 .buttonIcon {}

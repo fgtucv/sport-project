@@ -1,3 +1,69 @@
+// =============================================================================
+// Base Color Tokens (Single source of truth)
+// =============================================================================
+$color-white: #FFFFFF;
+$color-black: #000000;
+
+$color-slate-50: #F8FAFC;
+$color-slate-100: #F1F5F9;
+$color-slate-300: #CBD5E1;
+$color-slate-400: #94A3B8;
+$color-slate-500: #75859D;
+$color-slate-900: #0F172A;
+
+$color-gray-50: #F7F9FB;
+$color-gray-100: #F2F4F6;
+$color-gray-200: #ECEEF0;
+$color-gray-200-alt: #E5E7EB;
+$color-gray-250: #DFE2E5;
+$color-gray-300: #DDE4DD;
+$color-gray-300-alt: #D8DADC;
+$color-gray-400: #C6C6CD;
+$color-gray-500: #76777D;
+$color-gray-600: #6B7280;
+$color-gray-700: #45464D;
+$color-gray-800: #191C1E;
+$color-gray-900: #111827;
+$color-gray-950: #0B0B0B;
+
+$color-page-bg: #F6F7F9;
+
+$color-blue-100: #D8E2FF;
+$color-blue-400: #60A5FA;
+$color-blue-500: #2170E4;
+$color-blue-600: #0058BE;
+$color-blue-700: #0A66C2;
+
+$color-teal-400: #2DD4BF;
+$color-emerald-400: #34D399;
+$color-lime-400: #C6F432;
+
+$color-green-500: #22C55E;
+$color-green-600: #10B981;
+$color-green-600-alt: #16A34A;
+$color-green-700: #15803D;
+$color-green-800: #2E7D32;
+$color-green-surface: #DCFCE7;
+$color-green-surface-soft: #E8F5E9;
+
+$color-red-500: #EF4444;
+$color-red-600: #B91C1C;
+$color-red-700: #BA1A1A;
+$color-red-800: #D32F2F;
+$color-red-surface: #FEE2E2;
+$color-red-surface-soft: #FFEBEE;
+
+$color-amber-500: #F59E0B;
+$color-amber-700: #B7791F;
+$color-amber-surface: #FEF3C7;
+
+$color-purple-500: #A855F7;
+$color-neutral-draw: #D1D5DB;
+$color-stat-muted: #BBCABF;
+
+// =============================================================================
+// Auth & General Variables
+// =============================================================================
 $navy: #0B1B3F;
 $blue: #1D4ED8;
 $link: #2563EB;
@@ -12,23 +78,26 @@ $placeholder: #94A3B8;
 $border: #CBD5E1;
 $line: #E2E8F0;
 
-$create-bg: #f9fafb;
-$create-surface: #ffffff;
-$create-border: #e5e7eb;
-$create-border-soft: #f3f4f6;
+// =============================================================================
+// Create Event Variables
+// =============================================================================
+$create-bg: #F9FAFB;
+$create-surface: #FFFFFF;
+$create-border: #E5E7EB;
+$create-border-soft: #F3F4F6;
 $create-text: #111827;
 $create-text-soft: #374151;
-$create-text-muted: #6b7280;
-$create-muted-bg: #f3f4f6;
-$create-muted-bg-hover: #e5e7eb;
+$create-text-muted: #6B7280;
+$create-muted-bg: #F3F4F6;
+$create-muted-bg-hover: #E5E7EB;
 $create-dark: #111827;
-$create-dark-hover: #1f2937;
-$create-blue: #2563eb;
-$create-blue-ring: #dbeafe;
-$create-green: #10b981;
-$create-teal: #2dd4bf;
-$create-danger: #ef4444;
-$create-danger-bg: #fef2f2;
+$create-dark-hover: #1F2937;
+$create-blue: #2563EB;
+$create-blue-ring: #DBEAFE;
+$create-green: #10B981;
+$create-teal: #2DD4BF;
+$create-danger: #EF4444;
+$create-danger-bg: #FEF2F2;
 
 $create-radius-md: 12px;
 $create-radius-lg: 16px;
@@ -38,3 +107,107 @@ $create-radius-lg: 16px;
     @content;
   }
 }
+
+// =============================================================================
+// Semantic Component & Page Mappings
+// =============================================================================
+
+// Category
+$category-surface: $color-gray-100;
+$category-border: $color-gray-400;
+$category-text: $color-black;
+$category-active-surface: $color-white;
+
+// Footer
+$footer-surface: $color-gray-100;
+$footer-border: $color-gray-400;
+$footer-text: $color-gray-700;
+$footer-muted-text: $color-gray-500;
+$footer-heading: $color-black;
+$footer-icon: $color-slate-500;
+$footer-icon-hover: $color-blue-600;
+
+// Header
+$header-border: $color-gray-400;
+$header-text: $color-gray-700;
+$header-title: $color-gray-800;
+$header-active: $color-blue-600;
+
+// Sort
+$sort-surface: $color-white;
+$sort-border: $color-gray-400;
+$sort-text: $color-slate-900;
+$sort-active-surface: $color-gray-200;
+$sort-icon: $color-gray-600;
+
+// Logo
+$logo-text: $color-black;
+$logo-accent-blue: $color-blue-700;
+$logo-accent-amber: $color-amber-500;
+
+// NoData
+$nodata-surface: $color-white;
+$nodata-icon-bg: $color-blue-100;
+$nodata-title: $color-black;
+$nodata-text: $color-gray-700;
+$nodata-primary: $color-blue-600;
+
+// Main / HomePage
+$main-surface: $color-gray-50;
+$main-card-surface: $color-white;
+$main-border: $color-gray-400;
+$main-accent: $color-blue-600;
+$main-muted-text: $color-gray-500;
+$main-text: $color-slate-900;
+$main-chip-surface: $color-gray-200;
+$main-chip-hover: $color-gray-250;
+$main-dark: $color-gray-950;
+$main-danger: $color-red-700;
+
+// GameItem
+$game-surface: $color-white;
+$game-border: #E8EAED;
+$game-chip: $color-gray-200;
+$game-text: $color-slate-900;
+$game-strong: $color-black;
+$game-secondary-text: $color-gray-500;
+$game-tertiary-text: $color-gray-700;
+$game-danger: $color-red-700;
+$game-disabled-bg: $color-gray-300-alt;
+
+// MyEventPage
+$event-surface: $color-gray-50;
+$event-card-surface: $color-white;
+$event-border: $color-gray-400;
+$event-text: $color-gray-800;
+$event-secondary-text: $color-gray-700;
+$event-strong: $color-black;
+$event-danger: $color-red-600;
+$event-danger-surface: $color-red-surface;
+$event-success: $color-green-700;
+$event-success-surface: $color-green-surface;
+$event-warning: $color-amber-700;
+$event-warning-surface: $color-amber-surface;
+$event-neutral-surface: $color-gray-200;
+
+// StatisticPage & Charts
+$stat-surface: $color-white;
+$stat-soft-surface: $color-gray-100;
+$stat-border: $color-gray-400;
+$stat-card-border: $color-gray-300;
+$stat-text: $color-gray-800;
+$stat-secondary-text: $color-gray-700;
+$stat-muted-text: $color-stat-muted;
+$stat-accent: $color-blue-600;
+$stat-success: $color-green-600;
+$stat-success-dark: $color-green-700;
+$stat-danger: $color-red-500;
+$stat-danger-dark: $color-red-600;
+$stat-draw: $color-neutral-draw;
+$stat-badge-danger-bg: $color-red-surface-soft;
+$stat-badge-danger-text: $color-red-800;
+$stat-badge-success-bg: $color-green-surface-soft;
+$stat-badge-success-text: $color-green-800;
+
+$chart-text: $color-gray-800;
+$chart-secondary-text: $color-gray-700;

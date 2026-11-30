@@ -1,5 +1,7 @@
+@use "../../../../../../style/general/variables" as *;
+
 .matchCard {
-    background: #f2f4f6;
+    background: $stat-soft-surface;
     border-radius: 8px;
     padding: 16px;
     display: flex;
@@ -19,18 +21,18 @@
 
 .fastestMatch {
     & .matchBlanc {
-        background-color: var(--stat-success-dark);
+        background-color: $stat-success-dark;
     }
 }
 
 .longestMatch {
     & .matchBlanc {
-        background-color: var(--stat-danger-dark);
+        background-color: $stat-danger-dark;
     }
 }
 
 .matchTag {
-    color: var(--stat-secondary-text);
+    color: $stat-secondary-text;
     font-size: 12px;
     font-weight: 500;
     line-height: 16px;
@@ -42,13 +44,13 @@
 }
 
 .matchTime {
-    color: var(--stat-text);
+    color: $stat-text;
     font-size: 20px;
     font-weight: 700;
     line-height: 28px;
 
     small {
-        color: var(--stat-secondary-text);
+        color: $stat-secondary-text;
         font-size: 14px;
         font-weight: 400;
         line-height: 20px;
@@ -56,14 +58,14 @@
 }
 
 .matchPlayers {
-    color: var(--stat-secondary-text);
+    color: $stat-secondary-text;
     font-size: 12px;
     font-weight: 500;
     line-height: 16px;
 }
 
 .matcMeta {
-    color: var(--stat-text);
+    color: $stat-text;
     font-size: 14px;
     font-weight: 500;
     line-height: 20px;
@@ -73,11 +75,11 @@
     font-size: 18px;
     font-weight: 700;
     line-height: 24px;
-    color: var(--stat-text);
+    color: $stat-text;
 }
 
 .tournamentCard {
-    background: var(--stat-soft-surface);
+    background: $stat-soft-surface;
     border-radius: 12px;
     padding: 16px;
     display: flex;
@@ -92,20 +94,20 @@
 }
 
 .tournamentName {
-    color: var(--stat-text);
+    color: $stat-text;
     font-size: 20px;
     font-weight: 600;
     line-height: 28px;
 }
 
 .tournamentBadge {
-    background: #DCFCE7;
+    background: $color-green-surface;
     padding: 4px 8px;
     border-radius: 4px;
     font-size: 12px;
     font-weight: 700;
     line-height: 16px;
-    color: var(--stat-success-dark);
+    color: $stat-success-dark;
 }
 
 .tournamentMetrics {
@@ -119,14 +121,14 @@
 }
 
 .tournMetricLabel {
-    color: var(--stat-muted-text);
+    color: $stat-muted-text;
     font-size: 14px;
     font-weight: 400;
     line-height: 20px;
 }
 
 .tournMetricValue {
-    color: var(--stat-text);
+    color: $stat-text;
     font-size: 14px;
     font-weight: 500;
     line-height: 20px;

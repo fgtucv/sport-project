@@ -1,7 +1,9 @@
+@use "../../style/general/variables" as *;
+
 .loading {
     min-height: 100vh;
     padding: 64px 0;
-    background: #f6f7f9;
+    background: $color-page-bg;
 
     &>div {
         display: flex;
@@ -31,9 +33,9 @@
     position: absolute;
     inset: 0;
     border-radius: 50%;
-    border: 8px solid #e5e7eb;
-    border-top-color: #22c55e;
-    border-right-color: #2dd4bf;
+    border: 8px solid $color-gray-200-alt;
+    border-top-color: $color-green-500;
+    border-right-color: $color-teal-400;
     animation: spin 1s linear infinite;
 }
 
@@ -42,8 +44,8 @@
     width: 104px;
     height: 104px;
     border-radius: 50%;
-    background: #c6f432;
-    border: 4px solid #22c55e;
+    background: $color-lime-400;
+    border: 4px solid $color-green-500;
     overflow: hidden;
     animation: bounce 1s ease-in-out infinite;
 }
@@ -54,7 +56,7 @@
     top: 50%;
     width: 104px;
     height: 104px;
-    border: 5px solid #fff;
+    border: 5px solid $color-white;
     border-radius: 50%;
     transform: translateY(-50%);
 }
@@ -71,13 +73,13 @@
     margin: 32px 0 8px;
     font-size: 28px;
     font-weight: 700;
-    color: #111827;
+    color: $color-gray-900;
 }
 
 .text {
     margin: 0 0 24px;
     font-size: 16px;
-    color: #6b7280;
+    color: $color-gray-600;
 }
 
 .progress {
@@ -85,7 +87,7 @@
     width: 240px;
     height: 8px;
     border-radius: 4px;
-    background: #e5e7eb;
+    background: $color-gray-200-alt;
     overflow: hidden;
 }
 
@@ -96,7 +98,7 @@
     width: 50%;
     height: 100%;
     border-radius: 4px;
-    background: linear-gradient(90deg, #2dd4bf 0%, #22c55e 100%);
+    background: linear-gradient(90deg, $color-teal-400 0%, $color-green-500 100%);
     animation: slide 1.4s ease-in-out infinite;
 }
 

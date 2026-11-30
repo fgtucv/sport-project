@@ -1,5 +1,5 @@
+@use "./general/variables" as *;
 @import-normalize;
-@import "./general/colors.scss";
 
 .isHidden {
   display: none;
@@ -9,7 +9,7 @@
 body {
   margin: 0;
   font-family: 'Inter', sans-serif !important;
-  background: linear-gradient(0deg, #F8FAFC 0%, #F8FAFC 100%), #FFF;
+  background: linear-gradient(0deg, $color-slate-50 0%, $color-slate-50 100%), $color-white;
 }
 
 ul {

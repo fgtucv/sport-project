@@ -1,3 +1,5 @@
+@use "../../../../style/general/variables" as *;
+
 .matchList {
     display: flex;
     flex-direction: column;
@@ -15,24 +17,24 @@
     padding-top: 8px;
     align-items: center;
     justify-content: space-between;
-    border-top: 1px solid var(--stat-border);
+    border-top: 1px solid $stat-border;
 }
 
 .averageLabel {
-    color: var(--stat-text);
+    color: $stat-text;
     font-size: 14px;
     font-weight: 500;
     line-height: 20px;
 }
 
 .averageTime {
-    color: var(--stat-text);
+    color: $stat-text;
     font-size: 20px;
     font-weight: 600;
     line-height: 28px;
 
     small {
-        color: var(--stat-secondary-text);
+        color: $stat-secondary-text;
         font-size: 14px;
         font-weight: 400;
         line-height: 20px;

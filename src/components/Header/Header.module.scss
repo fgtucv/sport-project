@@ -1,5 +1,7 @@
+@use "../../style/general/variables" as *;
+
 .header {
-    border-bottom: 1px solid var(--header-border);
+    border-bottom: 1px solid $header-border;
 }
 
 .header>div {
@@ -15,7 +17,7 @@
 
 .headerPageName {
     display: block;
-    color: #191C1E;
+    color: $header-title;
     font-size: 24px;
     font-weight: 700;
     line-height: 32px;

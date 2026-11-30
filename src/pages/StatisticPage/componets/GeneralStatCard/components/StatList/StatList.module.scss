@@ -1,3 +1,5 @@
+@use "../../../../../../style/general/variables" as *;
+
 .metricsGrid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
@@ -5,7 +7,7 @@
 }
 
 .metricCard {
-    background: var(--stat-soft-surface);
+    background: $stat-soft-surface;
     border-radius: 8px;
     padding: 12px;
     display: flex;
@@ -13,20 +15,20 @@
 }
 
 .metricLabel {
-    color: var(--stat-secondary-text);
+    color: $stat-secondary-text;
     font-size: 12px;
     font-weight: 500;
     line-height: 16px;
 }
 
 .metricValue {
-    color: var(--stat-text);
+    color: $stat-text;
     font-size: 20px;
     font-weight: 600;
     line-height: 28px;
 
     &Streak {
-        color: var(--stat-success);
+        color: $stat-success;
     }
 }
 
@@ -34,5 +36,5 @@
     width: 18px;
     height: 18px;
     flex-shrink: 0;
-    fill: var(--stat-success);
+    fill: $stat-success;
 }

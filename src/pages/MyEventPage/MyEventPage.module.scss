@@ -1,5 +1,7 @@
+@use "../../style/general/variables" as *;
+
 .myEvent {
-    background-color: var(--event-surface);
+    background-color: $event-surface;
 }
 
 .myEventGames {

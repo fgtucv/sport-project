@@ -1,7 +1,9 @@
+@use "../../../../style/general/variables" as *;
+
 .avatarDiv {
     width: fit-content;
     height: fit-content;
-    border: 2.5px #C6C6CD solid;
+    border: 2.5px $color-gray-400 solid;
     overflow: hidden;
     cursor: pointer;
         border-radius: 50%;

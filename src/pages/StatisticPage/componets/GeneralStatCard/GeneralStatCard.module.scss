@@ -1,10 +1,12 @@
+@use "../../../../style/general/variables" as *;
+
 .statsLegend {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     gap: 24px;
-    border-bottom: 1px solid var(--stat-border);
+    border-bottom: 1px solid $stat-border;
     padding-bottom: 16px;
 }
 
@@ -20,14 +22,14 @@
 }
 
 .legendLabel {
-    color: var(--stat-secondary-text);
+    color: $stat-secondary-text;
     font-size: 12px;
     font-weight: 500;
     line-height: 16px;
 }
 
 .legendValue {
-    color: var(--stat-text);
+    color: $stat-text;
     margin-left: auto;
     margin-right: auto;
     font-size: 20px;
