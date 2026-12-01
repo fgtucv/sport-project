@@ -1,0 +1,52 @@
+@use "../../../../style/general/variables.scss" as *;
+
+.player {
+    width: 40px;
+    height: 40px;
+    margin-right: -8px;
+    border-radius: 50%;
+    border: 2px solid $color-white;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.playerAvatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+@keyframes skeleton-shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.skeletonLoader {
+    background: linear-gradient(90deg,
+            $skeleton-base 25%,
+            $skeleton-highlight 50%,
+            $skeleton-base 75%);
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.4s ease-in-out infinite;
+}
+
+.playerAvatarFallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, $color-blue-100 0%, $color-slate-100 100%);
+  color: $color-blue-700;
+  border: 1px solid $color-slate-300;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  user-select: none;
+}

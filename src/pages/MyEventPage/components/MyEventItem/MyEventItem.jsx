@@ -4,6 +4,7 @@ import { useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 
 import { getGamePlayersThunk } from "../../../../redux/slices/playersSlice/playersThunks.js";
+import { selectGamePlayers, selectGamePlayersStatus } from "../../../../redux/slices/playersSlice/selectors.js";
 
 import { DraftCard } from "../DraftCard/DraftCard.jsx";
 import { GameCardHeader } from "../GameCardHeader/GameCardHeader.jsx";
@@ -24,14 +25,12 @@ export const MyEventItem = ({ obj, deleteCard }) => {
     const location = useLocation();
     const dispatch = useDispatch();
 
-    const players = useSelector((s) => s.players.playersPerGames[obj.id]?.players);
-    const status = useSelector((s) => s.players.playersPerGames[obj.id]?.status);
+    const players = useSelector((s) => selectGamePlayers(s, obj.id));
     const myId = useSelector((s) => s.auth.profile.id);
 
     useEffect(() => { dispatch(getGamePlayersThunk(obj.id)) }, []);
 
-    if (!players || status === "loading") return <li>Завантаження</li>;
-
+    if (!players) return <div>Завантаження</div>;
     if (obj.status === "Draft") {
         return <DraftCard obj={obj} deleteCard={deleteCard} />;
     }
@@ -46,20 +45,20 @@ export const MyEventItem = ({ obj, deleteCard }) => {
             : "loss"; // "win" | "loss" | "draw"
 
     const teamA = {
-        name: "Team A",
-        players: players?.filter((p) => p.team === "A") || [],
+        name: "Команда A",
+        team: "A",
         isWinner: obj.winning_team === "A",
         caption: myTeam === "A" ? "Ви" : "",
     };
 
     const teamB = {
-        name: "Team B",
-        players: players?.filter((p) => p.team === "B") || [],
+        name: "Команда B",
+        team: "B",
         isWinner: obj.winning_team === "B",
         caption: myTeam === "B" ? "Ви" : "",
     };
-    const participants = { name: "Учасники матчу", players: [] };
-    const scoreCaption = result === "draw" ? "Нічия (Draw)" : "Фінальний рахунок";
+    const participants = { name: "Учасники матчу", team: null };
+    const scoreCaption = result === "draw" ? "Нічия" : "Фінальний рахунок";
 
     return (
         <li className={style.game}>
@@ -79,6 +78,7 @@ export const MyEventItem = ({ obj, deleteCard }) => {
 
             <MatchPanel
                 result={result}
+                gameId={obj.id}
                 teamA={teamA}
                 teamB={teamB}
                 participants={participants}

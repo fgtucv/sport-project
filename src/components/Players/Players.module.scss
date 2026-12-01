@@ -1,0 +1,6 @@
+@use "../../style/general/variables" as *;
+
+.players {
+    display: flex;
+    flex-direction: row;
+}

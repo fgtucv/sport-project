@@ -1,12 +1,13 @@
 import { AvatarStack } from "../AvatarStack/AvatarStack.jsx";
 import { Star } from "lucide-react";
 
+import { Players } from "../../../../components/Players/Players.jsx";
+
 import style from "./MatchPanel.module.scss";
 
-const TeamColumn = ({ team }) => (
-
+const TeamColumn = ({ team, gameId }) => (
     <div className={style.team}>
-        <AvatarStack players={team.players} />
+        <Players gameId={gameId} team={team.team} />
         <span className={`${style.teamName} ${team.isWinner ? style.teamWinner : ""}`}>
             {team.name}
             {team.isWinner && <Star size={10} fill="currentColor" />}
@@ -26,11 +27,11 @@ const ScoreColumn = ({ score = [], caption }) => (
     </div>
 );
 
-export const MatchPanel = ({ result, teamA, teamB, participants, score, scoreCaption }) => {
+export const MatchPanel = ({ result, gameId, teamA, teamB, participants, score, scoreCaption }) => {
     if (result === "draw") {
         return (
             <div className={`${style.panel} ${style.panelDraw}`}>
-                <TeamColumn team={participants} />
+                <TeamColumn team={participants} gameId={gameId} />
                 <ScoreColumn score={score} caption={scoreCaption} />
             </div>
         );
@@ -38,9 +39,9 @@ export const MatchPanel = ({ result, teamA, teamB, participants, score, scoreCap
 
     return (
         <div className={style.panel}>
-            <TeamColumn team={teamA} />
+            <TeamColumn team={teamA} gameId={gameId} />
             <ScoreColumn score={score} caption={scoreCaption} />
-            <TeamColumn team={teamB} />
+            <TeamColumn team={teamB} gameId={gameId} />
         </div>
     );
 };
