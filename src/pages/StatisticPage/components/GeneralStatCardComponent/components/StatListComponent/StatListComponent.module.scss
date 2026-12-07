@@ -1,4 +1,5 @@
-@use "../../../../../../style/general/variables" as *;
+@use "../../../../../../style/variables/colors" as *;
+@use "../../../../../../style/variables/mixins" as *;
 
 .metricsGrid {
     display: grid;
@@ -7,28 +8,23 @@
 }
 
 .metricCard {
-    background: $stat-soft-surface;
-    border-radius: 8px;
+    background: $subtle-surface-color;
+    border-radius: $radius-sm;
     padding: 12px;
-    display: flex;
-    flex-direction: column;
+    @include flex-column;
 }
 
 .metricLabel {
-    color: $stat-secondary-text;
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 16px;
+    color: $description-color;
+    @include caption-text;
 }
 
 .metricValue {
-    color: $stat-text;
-    font-size: 20px;
-    font-weight: 600;
-    line-height: 28px;
+    color: $title-color;
+    @include heading-text;
 
     &Streak {
-        color: $stat-success;
+        color: $success-color;
     }
 }
 
@@ -36,5 +32,5 @@
     width: 18px;
     height: 18px;
     flex-shrink: 0;
-    fill: $stat-success;
+    fill: $success-color;
 }

@@ -1,8 +1,9 @@
-@use "../../../../../../style/general/variables" as *;
+@use "../../../../../../style/variables/colors" as *;
+@use "../../../../../../style/variables/mixins" as *;
 
 .matchCard {
-    background: $stat-soft-surface;
-    border-radius: 8px;
+    background: $subtle-surface-color;
+    border-radius: $radius-sm;
     padding: 16px;
     display: flex;
     gap: 4px;
@@ -21,21 +22,19 @@
 
 .fastestMatch {
     & .matchBlanc {
-        background-color: $stat-success-dark;
+        background-color: $success-text-color;
     }
 }
 
 .longestMatch {
     & .matchBlanc {
-        background-color: $stat-danger-dark;
+        background-color: $danger-text-color;
     }
 }
 
 .matchTag {
-    color: $stat-secondary-text;
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 16px;
+    color: $description-color;
+    @include caption-text;
 }
 
 .matchCentredDiv {
@@ -44,46 +43,35 @@
 }
 
 .matchTime {
-    color: $stat-text;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 28px;
+    color: $title-color;
+    @include typography(20px, 700, 28px);
 
     small {
-        color: $stat-secondary-text;
-        font-size: 14px;
-        font-weight: 400;
-        line-height: 20px;
+        color: $description-color;
+        @include small-text;
     }
 }
 
 .matchPlayers {
-    color: $stat-secondary-text;
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 16px;
+    color: $description-color;
+    @include caption-text;
 }
 
 .matcMeta {
-    color: $stat-text;
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 20px;
+    color: $title-color;
+    @include small-text(500);
 }
 
 .matchScore {
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 24px;
-    color: $stat-text;
+    @include typography(18px, 700, 24px);
+    color: $title-color;
 }
 
 .tournamentCard {
-    background: $stat-soft-surface;
-    border-radius: 12px;
+    background: $subtle-surface-color;
+    border-radius: $radius-md;
     padding: 16px;
-    display: flex;
-    flex-direction: column;
+    @include flex-column;
     gap: 16px;
 }
 
@@ -94,20 +82,16 @@
 }
 
 .tournamentName {
-    color: $stat-text;
-    font-size: 20px;
-    font-weight: 600;
-    line-height: 28px;
+    color: $title-color;
+    @include heading-text;
 }
 
 .tournamentBadge {
-    background: $color-green-surface;
+    background: $success-surface-color;
     padding: 4px 8px;
     border-radius: 4px;
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 16px;
-    color: $stat-success-dark;
+    @include typography(12px, 700, 16px);
+    color: $success-text-color;
 }
 
 .tournamentMetrics {
@@ -116,20 +100,15 @@
 }
 
 .tournMetric {
-    display: flex;
-    flex-direction: column;
+    @include flex-column;
 }
 
 .tournMetricLabel {
-    color: $stat-muted-text;
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 20px;
+    color: $muted-color;
+    @include small-text;
 }
 
 .tournMetricValue {
-    color: $stat-text;
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 20px;
+    color: $title-color;
+    @include small-text(500);
 }

@@ -1,4 +1,5 @@
-@use "../../../../style/general/variables" as *;
+@use "../../../../style/variables/colors" as *;
+@use "../../../../style/variables/mixins" as *;
 
 .toggle {
   display: flex;
@@ -9,22 +10,21 @@
   padding: 12px;
   text-align: left;
   background: transparent;
-  border: 1px solid $create-border;
-  border-radius: $create-radius-md;
+  border: 1px solid $hover-surface-color;
+  border-radius: $radius-md;
   cursor: pointer;
 }
 
 .label {
   display: block;
-  font-size: 14px;
-  font-weight: 500;
-  color: $create-text;
+  @include typography(14px, 500);
+  color: $title-color;
 }
 
 .hint {
   display: block;
   font-size: 12px;
-  color: $create-text-muted;
+  color: $muted-color;
 }
 
 .track {
@@ -32,7 +32,7 @@
   flex-shrink: 0;
   width: 44px;
   height: 24px;
-  background: #d1d5db;
+  background: $border-color;
   border-radius: 999px;
   transition: background 0.15s;
 }
@@ -43,14 +43,14 @@
   left: 2px;
   width: 20px;
   height: 20px;
-  background: #fff;
+  background: $surface-color;
   border-radius: 50%;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 1px 3px rgba($shadow-color, 0.25);
   transition: left 0.15s;
 }
 
 .on {
-  background: $create-green;
+  background: $success-color;
 
   .thumb {
     left: 22px;

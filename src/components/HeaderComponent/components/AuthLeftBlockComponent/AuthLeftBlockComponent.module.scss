@@ -1,9 +1,10 @@
-@use "../../../../style/general/variables" as *;
+@use "../../../../style/variables/colors" as *;
+@use "../../../../style/variables/mixins" as *;
 
 .avatarDiv {
     width: fit-content;
     height: fit-content;
-    border: 2.5px $color-gray-400 solid;
+    border: 2.5px $border-color solid;
     overflow: hidden;
     cursor: pointer;
         border-radius: 50%;
@@ -19,9 +20,7 @@
 }
 
 .list {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    @include flex-center;
     gap: 16px;
 }
 

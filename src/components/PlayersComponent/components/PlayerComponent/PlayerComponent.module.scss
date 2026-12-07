@@ -1,11 +1,12 @@
-@use "../../../../style/general/variables.scss" as *;
+@use "../../../../style/variables/colors.scss" as *;
+@use "../../../../style/variables/mixins" as *;
 
 .player {
     width: 40px;
     height: 40px;
     margin-right: -8px;
     border-radius: 50%;
-    border: 2px solid $color-white;
+    border: 2px solid $surface-color;
     box-sizing: border-box;
     overflow: hidden;
 }
@@ -29,24 +30,19 @@
 
 .skeletonLoader {
     background: linear-gradient(90deg,
-            $skeleton-base 25%,
-            $skeleton-highlight 50%,
-            $skeleton-base 75%);
+            $hover-surface-color 25%,
+            $page-color 50%,
+            $hover-surface-color 75%);
     background-size: 200% 100%;
     animation: skeleton-shimmer 1.4s ease-in-out infinite;
 }
 
 .playerAvatarFallback {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, $color-blue-100 0%, $color-slate-100 100%);
-  color: $color-blue-700;
-  border: 1px solid $color-slate-300;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.04em;
+  @include flex-center(inline-flex);
+  background: linear-gradient(135deg, $accent-surface-color 0%, $subtle-surface-color 100%);
+  color: $accent-color;
+  border: 1px solid $border-color;
+  @include typography(14px, 700, 1, 0.04em);
   text-transform: uppercase;
   user-select: none;
 }

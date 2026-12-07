@@ -1,8 +1,8 @@
-@use "../../../../../../style/general/variables" as *;
+@use "../../../../../../style/variables/colors" as *;
+@use "../../../../../../style/variables/mixins" as *;
 
 .textInChartDiv {
-    display: flex;
-    flex-direction: column;
+    @include flex-column;
     position: absolute;
     transform: translate(-50%, -50%);
     top: 50%;
@@ -13,13 +13,11 @@
 
 .winRateInChart,
 .descriptionInChart {
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 16px;
+    @include caption-text;
 }
 
 .winRateInChart {
-    color: $chart-secondary-text;
+    color: $description-color;
 
     & .winRateAccenteInChart {
         font-weight: 700;
@@ -27,13 +25,10 @@
 }
 
 .matchesInChart {
-    color: $chart-text;
-    font-size: 32px;
-    font-weight: 700;
-    line-height: 40px;
-    letter-spacing: -0.32px;
+    color: $title-color;
+    @include typography(32px, 700, 40px, -0.32px);
 }
 
 .descriptionInChart {
-    color: $chart-text;
+    color: $title-color;
 }

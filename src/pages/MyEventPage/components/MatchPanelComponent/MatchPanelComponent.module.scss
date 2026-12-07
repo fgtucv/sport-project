@@ -1,4 +1,5 @@
-@use "../../../../style/general/variables" as *;
+@use "../../../../style/variables/colors" as *;
+@use "../../../../style/variables/mixins" as *;
 
 .panel {
     display: flex;
@@ -6,9 +7,9 @@
     justify-content: space-between;
     gap: 8px;
     padding: 16px 12px;
-    background-color: $event-surface;
-    border: 1px solid $event-border;
-    border-radius: 12px;
+    background-color: $page-color;
+    border: 1px solid $border-color;
+    border-radius: $radius-md;
 }
 
 .panelFeedback {
@@ -21,8 +22,7 @@
 }
 
 .team {
-    display: flex;
-    flex-direction: column;
+    @include flex-column;
     align-items: center;
     gap: 4px;
     min-width: 0;
@@ -32,20 +32,17 @@
     display: inline-flex;
     align-items: center;
     gap: 3px;
-    font-weight: 600;
-    font-size: 12px;
-    line-height: 16px;
-    color: $event-strong;
+    @include typography(12px, 600, 16px);
+    color: $title-color;
     text-align: center;
 }
 
 .teamWinner {
-    color: $event-success;
+    color: $success-text-color;
 }
 
 .scoreColumn {
-    display: flex;
-    flex-direction: column;
+    @include flex-column;
     align-items: center;
     gap: 6px;
     padding-top: 2px;
@@ -59,20 +56,16 @@
 .scoreBox {
     min-width: 38px;
     padding: 6px 4px;
-    font-weight: 700;
-    font-size: 14px;
-    line-height: 20px;
+    @include typography(14px, 700, 20px);
     text-align: center;
-    color: $event-strong;
-    background-color: $event-card-surface;
-    border: 1px solid $event-border;
-    border-radius: 8px;
+    color: $title-color;
+    background-color: $surface-color;
+    border: 1px solid $border-color;
+    border-radius: $radius-sm;
 }
 
 .caption {
-    font-weight: 400;
-    font-size: 11px;
-    line-height: 14px;
-    color: $event-secondary-text;
+    @include typography(11px, 400, 14px);
+    color: $description-color;
     text-align: center;
 }

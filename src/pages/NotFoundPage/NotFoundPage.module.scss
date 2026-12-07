@@ -1,12 +1,12 @@
-@use "../../style/general/variables" as *;
+@use "../../style/variables/colors" as *;
+@use "../../style/variables/mixins" as *;
 
 .notFound {
     padding: 80px 0;
-    background: $color-page-bg;
+    background: $page-color;
 
     &>div {
-        display: flex;
-        flex-direction: column;
+        @include flex-column;
         align-items: center;
         text-align: center;
     }
@@ -20,17 +20,15 @@
 
 .title {
     margin: 24px 0 12px;
-    font-size: 32px;
-    font-weight: 700;
-    color: $color-gray-900;
+    @include typography(32px, 700);
+    color: $title-color;
 }
 
 .text {
     max-width: 520px;
     margin: 0 0 32px;
-    font-size: 16px;
-    line-height: 1.5;
-    color: $color-gray-600;
+    @include typography(16px, null, 1.5);
+    color: $muted-color;
 }
 
 .actions {
@@ -40,25 +38,22 @@
 
 .primaryBtn,
 .secondaryBtn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    @include flex-center(inline-flex);
     min-width: 160px;
     height: 48px;
     padding: 0 24px;
     border-radius: 14px;
-    font-size: 15px;
-    font-weight: 600;
+    @include typography(15px, 600);
     text-decoration: none;
     cursor: pointer;
     transition: background-color 0.2s, border-color 0.2s;
 }
 
 .primaryBtn {
-    background: linear-gradient(90deg, $color-teal-400 0%, $color-green-500 100%);
+    background: linear-gradient(90deg, $teal-accent-color 0%, $success-bright-color 100%);
     background-size: 200% 100%;
     background-position: 0% 0%;
-    color: $color-white;
+    color: $surface-color;
     border: none;
     transition: background-position 0.4s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -66,23 +61,23 @@
 .primaryBtn:hover {
     background-position: 100% 0%;
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba($color-green-500, 0.35);
+    box-shadow: 0 8px 20px rgba($success-bright-color, 0.35);
 }
 
 .secondaryBtn {
-    background: $color-white;
-    color: $color-gray-900;
-    border: 1px solid $color-neutral-draw;
+    background: $surface-color;
+    color: $title-color;
+    border: 1px solid $border-color;
     transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease,
         transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .secondaryBtn:hover {
-    background: linear-gradient(90deg, rgba($color-teal-400, 0.1) 0%, rgba($color-green-500, 0.1) 100%);
-    border-color: $color-green-500;
-    color: $color-green-600-alt;
+    background: linear-gradient(90deg, rgba($teal-accent-color, 0.1) 0%, rgba($success-bright-color, 0.1) 100%);
+    border-color: $success-bright-color;
+    color: $success-hover-color;
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba($color-green-500, 0.15);
+    box-shadow: 0 8px 20px rgba($success-bright-color, 0.15);
 }
 
 @media (max-width: 600px) {

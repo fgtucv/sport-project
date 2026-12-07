@@ -1,4 +1,5 @@
-@use "../../../../style/general/variables" as *;
+@use "../../../../style/variables/colors" as *;
+@use "../../../../style/variables/mixins" as *;
 
 .filter {
     display: flex;
@@ -16,17 +17,15 @@
 
 .type {
     padding: 8px 24px;
-    font-weight: 400;
-    font-size: 16px;
-    line-height: 24px;
-    color: $event-secondary-text;
-    background-color: $event-card-surface;
-    border: $event-border solid 1px;
+    @include body-text;
+    color: $description-color;
+    background-color: $surface-color;
+    border: $border-color solid 1px;
     border-radius: 9999px;
 }
 
 .activeType {
-    background-color: $event-strong;
+    background-color: $title-color;
     border: none;
-    color: $event-card-surface;
+    color: $surface-color;
 }

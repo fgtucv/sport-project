@@ -1,8 +1,8 @@
-@use "../../../../style/general/variables" as *;
+@use "../../../../style/variables/colors" as *;
+@use "../../../../style/variables/mixins" as *;
 
 .stack {
-  display: flex;
-  flex-direction: column;
+  @include flex-column;
   gap: 16px;
 }
 
@@ -10,7 +10,7 @@
   display: grid;
   gap: 16px;
 
-  @include create-from-sm {
+  @include from-sm {
     grid-template-columns: 1fr 1fr;
   }
 }

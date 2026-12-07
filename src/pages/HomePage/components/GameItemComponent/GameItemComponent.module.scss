@@ -1,16 +1,16 @@
-@use "../../../../style/general/variables" as *;
+@use "../../../../style/variables/colors" as *;
+@use "../../../../style/variables/mixins" as *;
 
 .gameItem {
-    display: flex;
-    flex-direction: column;
+    @include flex-column;
     gap: 10px;
     width: 100%;
     min-width: 0;
     padding: 16px;
-    background: $game-surface;
-    border: 1px solid $game-border;
-    border-radius: 16px;
-    box-shadow: 0 1px 2px rgba($color-black, 0.04);
+    background: $surface-color;
+    border: 1px solid $hover-surface-color;
+    border-radius: $radius-lg;
+    box-shadow: 0 1px 2px rgba($shadow-color, 0.04);
 }
 
 .gameHeader {
@@ -31,42 +31,34 @@
 .gameBadge {
     padding: 3px 8px;
     border-radius: 6px;
-    background: $game-chip;
-    color: $game-tertiary-text;
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 16px;
-    letter-spacing: 0.3px;
+    background: $subtle-surface-color;
+    color: $description-color;
+    @include typography(11px, 600, 16px, 0.3px);
     white-space: nowrap;
 }
 
 .gameBadgeSport {
-    color: $game-strong;
+    color: $title-color;
     text-transform: uppercase;
 }
 
 .gamePrice {
-    color: $game-strong;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 28px;
-    letter-spacing: -0.2px;
+    color: $title-color;
+    @include typography(20px, 700, 28px, -0.2px);
     white-space: nowrap;
 }
 
 .gameTime {
     margin-top: 4px;
-    color: $game-text;
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 24px;
+    color: $title-color;
+    @include typography(18px, 700, 24px);
 }
 
 .gameLocation {
     display: flex;
     align-items: center;
     gap: 6px;
-    color: $game-tertiary-text;
+    color: $description-color;
     font-size: 13px;
     font-style: normal;
     line-height: 20px;
@@ -74,17 +66,14 @@
 
 /* футер притиснутий донизу, щоб кнопки в різних картках були на одному рівні */
 .gameFooter {
-    display: flex;
-    flex-direction: column;
+    @include flex-column;
     gap: 6px;
     margin-top: auto;
 }
 
 .gameStrictNote {
-    color: $game-danger;
-    font-size: 12px;
-    font-weight: 600;
-    line-height: 16px;
+    color: $danger-text-color;
+    @include typography(12px, 600, 16px);
     text-align: center;
 }
 
@@ -93,12 +82,10 @@
     padding: 12px 0;
     border: none;
     border-radius: 10px;
-    background: linear-gradient(90deg, $color-teal-400 0%, $color-green-500 100%);
-    box-shadow: 0 6px 12px -4px rgba($color-green-500, 0.3);
-    color: $color-white;
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 20px;
+    background: linear-gradient(90deg, $teal-accent-color 0%, $success-bright-color 100%);
+    box-shadow: 0 6px 12px -4px rgba($success-bright-color, 0.3);
+    color: $surface-color;
+    @include typography(14px, 600, 20px);
     text-align: center;
     cursor: pointer;
     transition: filter 0.15s ease;
@@ -108,14 +95,14 @@
     }
 
     &:focus-visible {
-        outline: 2px solid $main-dark;
+        outline: 2px solid $title-color;
         outline-offset: 2px;
     }
 
     &:disabled {
-        background: $game-disabled-bg;
+        background: $hover-surface-color;
         box-shadow: none;
-        color: $game-tertiary-text;
+        color: $description-color;
         cursor: not-allowed;
     }
 }

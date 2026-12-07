@@ -1,4 +1,4 @@
-@use '../../../../style//general/variables.scss' as *;
+@use '../../../../style//variables/colors.scss' as *;
 
 .divider {
   display: flex;
@@ -11,11 +11,11 @@
     content: '';
     flex: 1;
     height: 1px;
-    background: $line;
+    background: $hover-surface-color;
   }
 }
 
 .text {
   font-size: 13px;
-  color: $placeholder;
+  color: $placeholder-color;
 }

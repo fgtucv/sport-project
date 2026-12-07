@@ -1,12 +1,13 @@
-@use "../../style/general/variables" as *;
+@use "../../style/variables/colors" as *;
+@use "../../style/variables/mixins" as *;
 
 .panel,
 .compact {
     min-width: 0;
-    border: 1px solid $color-gray-200;
-    border-radius: 16px;
-    background: $color-white;
-    color: $color-gray-900;
+    border: 1px solid $hover-surface-color;
+    border-radius: $radius-lg;
+    background: $surface-color;
+    color: $title-color;
     text-align: center;
 }
 
@@ -36,8 +37,8 @@
     height: 64px;
     margin-bottom: 10px;
     border-radius: 50%;
-    background: $color-red-surface;
-    color: $color-red-600;
+    background: $danger-surface-color;
+    color: $danger-text-color;
 }
 
 .compact .icon {
@@ -53,8 +54,7 @@
 }
 
 .title {
-    font-size: 22px;
-    font-weight: 700;
+    @include typography(22px, 700);
 }
 
 .compact .title {
@@ -63,7 +63,7 @@
 
 .description,
 .details {
-    color: $label;
+    color: $description-color;
     line-height: 1.5;
 }
 
@@ -84,30 +84,27 @@
 
 .retry,
 .home {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    @include flex-center(inline-flex);
     min-height: 44px;
     padding: 8px 24px;
     border: 1px solid transparent;
-    border-radius: 12px;
+    border-radius: $radius-md;
     font: inherit;
-    font-size: 14px;
-    font-weight: 600;
+    @include typography(14px, 600);
     text-decoration: none;
 }
 
 .retry {
     cursor: pointer;
-    background: $color-green-500;
-    color: $color-gray-900;
+    background: $success-bright-color;
+    color: $title-color;
 
-    &:hover { background: $color-green-600-alt; }
+    &:hover { background: $success-hover-color; }
 }
 
 .home {
-    border-color: $color-gray-250;
-    color: $color-gray-900;
+    border-color: $hover-surface-color;
+    color: $title-color;
 
-    &:hover { background: $color-gray-50; }
+    &:hover { background: $page-color; }
 }

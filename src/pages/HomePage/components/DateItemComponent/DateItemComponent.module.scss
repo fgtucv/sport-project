@@ -1,19 +1,19 @@
-@use "../../../../style/general/variables" as *;
+@use "../../../../style/variables/colors" as *;
+@use "../../../../style/variables/mixins" as *;
 
 .dateItem {
     flex: 1 0 52px;
     min-width: 52px;
     max-width: 72px;
     height: 56px;
-    display: flex;
-    flex-direction: column;
+    @include flex-column;
     justify-content: center;
     align-items: center;
     gap: 2px;
-    background-color: $main-card-surface;
-    border: 1px solid $main-border;
-    border-radius: 12px;
-    color: $main-muted-text;
+    background-color: $surface-color;
+    border: 1px solid $border-color;
+    border-radius: $radius-md;
+    color: $muted-color;
     user-select: none;
     cursor: pointer;
 
@@ -23,25 +23,20 @@
 }
 
 .dayOfWeek {
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 14px;
-    letter-spacing: 0.3px;
+    @include typography(11px, 600, 14px, 0.3px);
 }
 
 .dayNumber {
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 22px;
-    color: $main-text;
+    @include typography(18px, 700, 22px);
+    color: $title-color;
 }
 
 .activeDay {
-    background-color: $main-accent;
-    border-color: $main-accent;
-    color: $color-white;
+    background-color: $accent-color;
+    border-color: $accent-color;
+    color: $surface-color;
 
     & .dayNumber {
-        color: $color-white;
+        color: $surface-color;
     }
 }

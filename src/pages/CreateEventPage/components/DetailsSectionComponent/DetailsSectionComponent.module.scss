@@ -1,10 +1,11 @@
-@use "../../../../style/general/variables" as *;
+@use "../../../../style/variables/colors" as *;
+@use "../../../../style/variables/mixins" as *;
 
 .grid {
   display: grid;
   gap: 16px;
 
-  @include create-from-sm {
+  @include from-sm {
     grid-template-columns: 1fr 1fr;
   }
 }

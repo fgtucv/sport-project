@@ -1,9 +1,10 @@
-@use "../../style/general/variables" as *;
+@use "../../style/variables/colors" as *;
+@use "../../style/variables/mixins" as *;
 
 .page {
   min-height: 100vh;
   padding-bottom: 64px;
-  background: $create-bg;
+  background: $page-color;
 }
 
 .container {
@@ -14,25 +15,22 @@
 
 .title {
   margin: 0 0 24px;
-  font-size: 30px;
-  font-weight: 700;
-  color: $create-text;
+  @include typography(30px, 700);
+  color: $title-color;
 }
 
 .form {
-  display: flex;
-  flex-direction: column;
+  @include flex-column;
   gap: 20px;
 }
 
 .submit {
   padding: 12px 20px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #fff;
-  background: linear-gradient(to right, $create-teal, $create-green);
+  @include typography(14px, 600);
+  color: $surface-color;
+  background: linear-gradient(to right, $teal-accent-color, $success-color);
   border: none;
-  border-radius: $create-radius-md;
+  border-radius: $radius-md;
   cursor: pointer;
 
   &:hover {

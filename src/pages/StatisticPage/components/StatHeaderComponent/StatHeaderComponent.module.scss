@@ -1,4 +1,5 @@
-@use "../../../../style/general/variables" as *;
+@use "../../../../style/variables/colors" as *;
+@use "../../../../style/variables/mixins" as *;
 
 .cardHeader {
     display: flex;
@@ -6,29 +7,27 @@
     align-items: center;
 
     .cardTitle {
-        color: $stat-text;
+        color: $title-color;
     }
 }
 
 .yearToggle {
     display: flex;
-    background: $stat-soft-surface;
+    background: $subtle-surface-color;
     padding: 4px;
-    border-radius: 8px;
+    border-radius: $radius-sm;
 }
 
 .toggleBtn {
     padding: 4px 12px;
-    border-radius: 8px;
-    color: $color-black;
-    font-size: 14px;
-    font-weight: 400;
-    line-height: 20px;
+    border-radius: $radius-sm;
+    color: $title-color;
+    @include small-text;
     cursor: pointer;
 
     &.active {
-        background: $stat-surface;
-        color: $stat-text;
-        box-shadow: 0 1px 2px 0 rgba($color-black, 0.05);
+        background: $surface-color;
+        color: $title-color;
+        box-shadow: 0 1px 2px 0 rgba($shadow-color, 0.05);
     }
 }

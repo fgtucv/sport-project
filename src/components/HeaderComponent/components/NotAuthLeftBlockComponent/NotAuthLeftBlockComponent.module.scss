@@ -1,4 +1,5 @@
-@use "../../../../style/general/variables" as *;
+@use "../../../../style/variables/colors" as *;
+@use "../../../../style/variables/mixins" as *;
 
 .authNav {
     display: flex;
@@ -8,16 +9,15 @@
 .authButton {
     padding: 14px 28px;
     border-radius: 14px;
-    font-size: 15px;
-    font-weight: 700;
+    @include typography(15px, 700);
 }
 
 .loginButton {
-    border: 1px solid $color-neutral-draw;
-    color: $color-gray-900;
+    border: 1px solid $border-color;
+    color: $title-color;
 }
 
 .registerButton {
-    background-color: $color-green-500;
-    color: $color-white;
+    background-color: $success-bright-color;
+    color: $surface-color;
 }

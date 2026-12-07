@@ -1,8 +1,9 @@
+@use "../../style/variables/mixins" as *;
+
 .container {
     // width: min(320px, 100%);
     margin: 0 auto;
-    display: flex;
-    flex-direction: column;
+    @include flex-column;
     padding: 16px 16px;
 
     @media (min-width: 1200px) {

@@ -1,4 +1,4 @@
-@use '../../../../style//general/variables.scss' as *;
+@use '../../../../style//variables/colors.scss' as *;
 
 .checkbox {
   display: flex;
@@ -12,27 +12,27 @@
   width: 20px;
   height: 20px;
   margin: 0;
-  background: #fff center / 14px no-repeat;
-  border: 1.5px solid $border;
+  background: $surface-color center / 14px no-repeat;
+  border: 1.5px solid $border-color;
   border-radius: 6px;
   cursor: pointer;
   transition: background-color 0.2s, border-color 0.2s;
 
   &:checked {
-    background-color: $green;
-    border-color: $green;
+    background-color: $success-color;
+    border-color: $success-color;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.5 3.5L15 7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   }
 
   &:focus-visible {
-    outline: 3px solid rgba($green, 0.35);
+    outline: 3px solid rgba($success-color, 0.35);
     outline-offset: 2px;
   }
 }
 
 .label {
   font-size: 14px;
-  color: $label;
+  color: $description-color;
   cursor: pointer;
   user-select: none;
 }

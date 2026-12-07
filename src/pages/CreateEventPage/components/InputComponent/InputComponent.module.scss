@@ -1,18 +1,19 @@
-@use "../../../../style/general/variables" as *;
+@use "../../../../style/variables/colors" as *;
+@use "../../../../style/variables/mixins" as *;
 
 .input {
   width: 100%;
   padding: 10px 12px;
   font-size: 14px;
-  color: $create-text;
-  background: $create-surface;
-  border: 1px solid $create-border;
-  border-radius: $create-radius-md;
+  color: $title-color;
+  background: $surface-color;
+  border: 1px solid $hover-surface-color;
+  border-radius: $radius-md;
   outline: none;
   transition: border-color 0.15s, box-shadow 0.15s;
 
   &:focus {
-    border-color: $create-blue;
-    box-shadow: 0 0 0 3px $create-blue-ring;
+    border-color: $accent-color;
+    box-shadow: 0 0 0 3px $accent-surface-color;
   }
 }

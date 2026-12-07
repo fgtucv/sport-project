@@ -1,7 +1,8 @@
-@use "../../style/general/variables" as *;
+@use "../../style/variables/colors" as *;
+@use "../../style/variables/mixins" as *;
 
 .main {
-    background: $main-surface;
+    background: $page-color;
 
     &>div {
         padding: 16px 16px 84px 16px;
@@ -32,37 +33,34 @@
     padding: 6px 16px;
     border: none;
     border-radius: 999px;
-    background: $main-chip-surface;
-    color: $main-text;
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 20px;
+    background: $subtle-surface-color;
+    color: $title-color;
+    @include small-text(500);
     cursor: pointer;
     transition: background-color 0.15s ease, color 0.15s ease;
 
     &:hover {
-        background: $main-chip-hover;
+        background: $hover-surface-color;
     }
 
     &:focus-visible {
-        outline: 2px solid $main-accent;
+        outline: 2px solid $accent-color;
         outline-offset: 2px;
     }
 }
 
 .filterBtnActive {
-    background: $main-dark;
-    color: $color-white;
+    background: $title-color;
+    color: $surface-color;
 
     &:hover {
-        background: $main-dark;
+        background: $title-color;
     }
 }
 
 .filterCount {
-    color: $main-muted-text;
-    font-size: 13px;
-    line-height: 20px;
+    color: $muted-color;
+    @include typography(13px, null, 20px);
 }
 
 /* ---------- дні ---------- */
@@ -88,16 +86,16 @@
     }
 
     &::-webkit-scrollbar-track {
-        background: $color-slate-100;
+        background: $subtle-surface-color;
         border-radius: 10px;
     }
 
     &::-webkit-scrollbar-thumb {
-        background: $color-slate-300;
+        background: $border-color;
         border-radius: 10px;
 
         &:hover {
-            background: $color-slate-400;
+            background: $placeholder-color;
         }
     }
 }
@@ -106,17 +104,15 @@
 .placeholder {
     margin-top: 8px;
     padding: 6px 12px;
-    border: 1px dashed $main-border;
-    border-radius: 8px;
-    color: $main-muted-text;
-    font-size: 12px;
-    line-height: 16px;
+    border: 1px dashed $border-color;
+    border-radius: $radius-sm;
+    color: $muted-color;
+    @include typography(12px, null, 16px);
 }
 
 .status {
-    color: $color-gray-700;
-    font-size: 14px;
-    line-height: 20px;
+    color: $description-color;
+    @include typography(14px, null, 20px);
 }
 
 

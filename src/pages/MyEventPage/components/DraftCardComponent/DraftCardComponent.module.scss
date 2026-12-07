@@ -1,28 +1,24 @@
-@use "../../../../style/general/variables" as *;
+@use "../../../../style/variables/colors" as *;
+@use "../../../../style/variables/mixins" as *;
 
 .draft {
-    display: flex;
-    flex-direction: column;
+    @include flex-column;
     justify-content: space-between;
     height: 100%;
     padding: 20px;
-    background: $event-card-surface;
-    border: 1px solid $event-border;
-    border-radius: 16px;
-    box-shadow: 0px 10px 15px -3px rgba($color-black, 0.05);
+    background: $surface-color;
+    border: 1px solid $border-color;
+    border-radius: $radius-lg;
+    box-shadow: $card-shadow;
 }
 
 .title {
-    font-weight: 500;
-    font-size: 24px;
-    line-height: 32px;
-    letter-spacing: -0.6px;
-    color: $event-strong;
+    @include typography(24px, 500, 32px, -0.6px);
+    color: $title-color;
 }
 
 .body {
-    display: flex;
-    flex-direction: column;
+    @include flex-column;
     justify-content: center;
     align-items: center;
     flex-grow: 1;
@@ -36,20 +32,15 @@
 
 .text {
     margin-top: 16px;
-    font-weight: 600;
-    font-size: 16px;
-    line-height: 24px;
-    color: $event-text;
+    @include typography(16px, 600, 24px);
+    color: $title-color;
 }
 
 .deleteButton {
     width: 100%;
     padding: 8px 0;
-    font-weight: 600;
-    font-size: 14px;
-    line-height: 20px;
-    letter-spacing: 0.14px;
-    color: $event-danger;
-    border: 1px solid $event-danger;
-    border-radius: 8px;
+    @include typography(14px, 600, 20px, 0.14px);
+    color: $danger-text-color;
+    border: 1px solid $danger-text-color;
+    border-radius: $radius-sm;
 }

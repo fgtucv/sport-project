@@ -1,14 +1,13 @@
-@use "../../../../style/general/variables" as *;
+@use "../../../../style/variables/colors" as *;
+@use "../../../../style/variables/mixins" as *;
 
 .matchList {
-    display: flex;
-    flex-direction: column;
+    @include flex-column;
     gap: 16px;
 }
 
 .tournamentList {
-    display: flex;
-    flex-direction: column;
+    @include flex-column;
     gap: 16px;
 }
 
@@ -17,26 +16,20 @@
     padding-top: 8px;
     align-items: center;
     justify-content: space-between;
-    border-top: 1px solid $stat-border;
+    border-top: 1px solid $border-color;
 }
 
 .averageLabel {
-    color: $stat-text;
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 20px;
+    color: $title-color;
+    @include small-text(500);
 }
 
 .averageTime {
-    color: $stat-text;
-    font-size: 20px;
-    font-weight: 600;
-    line-height: 28px;
+    color: $title-color;
+    @include heading-text;
 
     small {
-        color: $stat-secondary-text;
-        font-size: 14px;
-        font-weight: 400;
-        line-height: 20px;
+        color: $description-color;
+        @include small-text;
     }
 }

@@ -1,4 +1,5 @@
-@use "../../../../style/general/variables" as *;
+@use "../../../../style/variables/colors" as *;
+@use "../../../../style/variables/mixins" as *;
 
 .group {
   display: flex;
@@ -11,25 +12,24 @@
   align-items: center;
   gap: 8px;
   padding: 8px 16px;
-  font-size: 14px;
-  font-weight: 500;
-  color: $create-text-soft;
-  background: $create-muted-bg;
+  @include typography(14px, 500);
+  color: $description-color;
+  background: $subtle-surface-color;
   border: none;
   border-radius: 999px;
   cursor: pointer;
   transition: background 0.15s;
 
   &:hover {
-    background: $create-muted-bg-hover;
+    background: $hover-surface-color;
   }
 }
 
 .active {
-  color: #fff;
-  background: $create-dark;
+  color: $surface-color;
+  background: $title-color;
 
   &:hover {
-    background: $create-dark;
+    background: $title-color;
   }
 }

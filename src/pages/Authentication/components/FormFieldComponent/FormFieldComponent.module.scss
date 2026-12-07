@@ -1,8 +1,7 @@
-@use '../../../../style//general/mixin.scss' as *;
+@use "../../../../style/variables/mixins" as *;
 
 .field {
-  display: flex;
-  flex-direction: column;
+  @include flex-column;
   gap: 8px;
 }
 

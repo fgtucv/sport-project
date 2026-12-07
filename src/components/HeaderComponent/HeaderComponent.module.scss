@@ -1,7 +1,8 @@
-@use "../../style/general/variables" as *;
+@use "../../style/variables/colors" as *;
+@use "../../style/variables/mixins" as *;
 
 .header {
-    border-bottom: 1px solid $header-border;
+    border-bottom: 1px solid $border-color;
 }
 
 .header>div {
@@ -17,11 +18,8 @@
 
 .headerPageName {
     display: block;
-    color: $header-title;
-    font-size: 24px;
-    font-weight: 700;
-    line-height: 32px;
-    letter-spacing: -0.24px;
+    color: $title-color;
+    @include typography(24px, 700, 32px, -0.24px);
 
     @media (min-width: 1200px) {
         display: none;

@@ -1,4 +1,5 @@
-@use "../../style/general/variables" as *;
+@use "../../style/variables/colors" as *;
+@use "../../style/variables/mixins" as *;
 
 .div {
     display: none;
@@ -10,17 +11,12 @@
 }
 
 .title {
-    font-weight: 900;
-    font-size: 36px;
-    line-height: 40px;
-    letter-spacing: -0.9px;
-    color: $color-black;
+    @include typography(36px, 900, 40px, -0.9px);
+    color: $title-color;
 }
 
 .subtitle {
-    font-weight: 400;
-    font-size: 16px;
-    line-height: 20px;
-    color: $color-gray-700;
+    @include typography(16px, 400, 20px);
+    color: $description-color;
     margin-top: 4px;
 }

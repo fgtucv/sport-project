@@ -1,16 +1,16 @@
-@use '../../../../style/general/variables.scss' as *;
+@use '../../../../style/variables/colors.scss' as *;
+@use "../../../../style/variables/mixins" as *;
 
 .brand {
   position: relative;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
+  @include flex-column;
   height: 100%;
   height: calc(100dvh - 80px);
   // min-height: 820px;
   padding: 48px;
   border-radius: 32px;
-  background: linear-gradient(135deg, $navy 0%, $blue 55%, $green 100%);
+  background: linear-gradient(135deg, $brand-gradient-start-color 0%, $brand-gradient-middle-color 55%, $success-color 100%);
 
   &::before,
   &::after {
@@ -25,7 +25,7 @@
     right: -120px;
     width: 560px;
     height: 560px;
-    background: radial-gradient(circle, rgba(52, 211, 153, 0.55), transparent 70%);
+    background: radial-gradient(circle, rgba($brand-green-glow-color, 0.55), transparent 70%);
   }
 
   &::after {
@@ -33,7 +33,7 @@
     left: -160px;
     width: 600px;
     height: 600px;
-    background: radial-gradient(circle, rgba(96, 165, 250, 0.5), transparent 70%);
+    background: radial-gradient(circle, rgba($brand-blue-glow-color, 0.5), transparent 70%);
   }
 
   >* {
@@ -48,26 +48,23 @@
 
 .brandTitle {
   margin: auto 0 0;
-  font-size: 42px;
-  font-weight: 700;
-  line-height: 1.2;
-  color: #fff;
+  @include typography(42px, 700, 1.2);
+  color: $surface-color;
 }
 
 .brandAccent {
   display: block;
-  color: $mint;
+  color: $brand-highlight-color;
 }
 
 .brandText {
   max-width: 400px;
   margin: 16px 0 auto;
-  font-size: 16px;
-  line-height: 1.5;
-  color: rgba(#fff, 0.8);
+  @include typography(16px, null, 1.5);
+  color: rgba($surface-color, 0.8);
 }
 
 .brandCopy {
   font-size: 13px;
-  color: rgba(#fff, 0.6);
+  color: rgba($surface-color, 0.6);
 }

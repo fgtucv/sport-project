@@ -1,4 +1,5 @@
-@use "../../../../style/general/variables" as *;
+@use "../../../../style/variables/colors" as *;
+@use "../../../../style/variables/mixins" as *;
 
 .headerNav {
     display: none;
@@ -14,24 +15,22 @@
     display: flex;
     align-items: center;
     gap: 4px;
-    color: $header-text;
+    color: $description-color;
 
     &+.active {
-    border-bottom: 2px solid $header-active;
-    color: $header-active;
+    border-bottom: 2px solid $accent-color;
+    color: $accent-color;
 
 }
 }
 
 .active {
-    border-bottom: 2px solid $header-active;
-    color: $header-active;
+    border-bottom: 2px solid $accent-color;
+    color: $accent-color;
 
 }
 
 .headerNavSpan {
-    font-weight: 500;
-    font-size: 16px;
-    line-height: 24px;
+    @include typography(16px, 500, 24px);
     color: currentColor;
 }

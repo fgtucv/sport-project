@@ -1,4 +1,5 @@
-@use "../../../../style/general/variables" as *;
+@use "../../../../style/variables/colors" as *;
+@use "../../../../style/variables/mixins" as *;
 
 .statsLegend {
     display: flex;
@@ -6,13 +7,12 @@
     justify-content: center;
     align-items: center;
     gap: 24px;
-    border-bottom: 1px solid $stat-border;
+    border-bottom: 1px solid $border-color;
     padding-bottom: 16px;
 }
 
 .legendItem {
-    display: flex;
-    flex-direction: column;
+    @include flex-column;
 }
 
 .legendLabelDiv {
@@ -22,17 +22,13 @@
 }
 
 .legendLabel {
-    color: $stat-secondary-text;
-    font-size: 12px;
-    font-weight: 500;
-    line-height: 16px;
+    color: $description-color;
+    @include caption-text;
 }
 
 .legendValue {
-    color: $stat-text;
+    color: $title-color;
     margin-left: auto;
     margin-right: auto;
-    font-size: 20px;
-    font-weight: 600;
-    line-height: 28px;
+    @include heading-text;
 }

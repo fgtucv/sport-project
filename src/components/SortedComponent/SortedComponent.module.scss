@@ -1,4 +1,5 @@
-@use "../../style/general/variables" as *;
+@use "../../style/variables/colors" as *;
+@use "../../style/variables/mixins" as *;
 
 .sorted {
     position: relative;
@@ -6,17 +7,15 @@
 
 .sortedSelectedButton,
 .sortedButton {
-    font-weight: 500;
-    font-size: 16px;
-    line-height: 24px;
+    @include typography(16px, 500, 24px);
 }
 
 .sortedSelectedButton {
-    color: $sort-text;
+    color: $title-color;
     padding: 8px 16px;
-    background-color: $sort-surface;
-    border: 1px solid $sort-border;
-    border-radius: 8px;
+    background-color: $surface-color;
+    border: 1px solid $border-color;
+    border-radius: $radius-sm;
     display: inline-flex;
     align-items: center;
 }
@@ -27,9 +26,9 @@
 
 .sortedList {
     position: absolute;
-    background-color: $sort-surface;
-    border: 1px solid $sort-border;
-    border-radius: 8px;
+    background-color: $surface-color;
+    border: 1px solid $border-color;
+    border-radius: $radius-sm;
     right: 0;
     padding: 4px 0;
     transform: translateY(10px);
@@ -42,7 +41,7 @@
 }
 
 .activeSorted {
-    background-color: $sort-active-surface;
+    background-color: $hover-surface-color;
 }
 
 .activeSorted .sortedButtonIcon {
@@ -50,7 +49,7 @@
 }
 
 .sortedButton {
-    color: $sort-text;
+    color: $title-color;
     text-align: left;
     white-space: nowrap;
     display: inline-flex;
@@ -62,7 +61,7 @@
 .sortedButtonIcon {
     width: 12px;
     height: 12px;
-    stroke: $sort-icon;
+    stroke: $muted-color;
     display: none;
 }
 

@@ -1,4 +1,5 @@
-@use "../../style/general/variables" as *;
+@use "../../style/variables/colors" as *;
+@use "../../style/variables/mixins" as *;
 
 .pagination {
     display: flex;
@@ -9,17 +10,15 @@
 .paginationButton {
     width: 32px;
     height: 32px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    border: 1px solid $color-gray-400;
-    border-radius: 8px;
+    @include flex-center;
+    border: 1px solid $border-color;
+    border-radius: $radius-sm;
 
     &>svg {
         width: 8px;
         height: 12px;
         flex-shrink: 0;
-        fill: $color-slate-900;
+        fill: $title-color;
     }
 }
 
@@ -35,16 +34,13 @@
 }
 
 .paginationPageButton {
-    color: $color-gray-700;
-    font-size: 14px;
-    font-weight: 500;
-    line-height: 20px;
-    letter-spacing: 0.14px;
+    color: $description-color;
+    @include typography(14px, 500, 20px, 0.14px);
 
 
 }
 
 .activePage {
-    color: $color-slate-900;
+    color: $title-color;
     font-weight: 700;
 }

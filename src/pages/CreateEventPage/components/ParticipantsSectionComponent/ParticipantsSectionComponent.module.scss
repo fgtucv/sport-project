@@ -1,8 +1,8 @@
-@use "../../../../style/general/variables" as *;
+@use "../../../../style/variables/colors" as *;
+@use "../../../../style/variables/mixins" as *;
 
 .stack {
-  display: flex;
-  flex-direction: column;
+  @include flex-column;
   gap: 16px;
 }
 
@@ -12,8 +12,8 @@
   justify-content: space-between;
   gap: 12px;
   padding: 12px;
-  background: $create-bg;
-  border-radius: $create-radius-md;
+  background: $page-color;
+  border-radius: $radius-md;
 }
 
 .name {
@@ -21,9 +21,8 @@
   align-items: center;
   gap: 8px;
   overflow: hidden;
-  font-size: 14px;
-  font-weight: 500;
-  color: $create-text;
+  @include typography(14px, 500);
+  color: $title-color;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -36,14 +35,14 @@
 
 .remove {
   padding: 6px;
-  color: $create-danger;
+  color: $danger-color;
   background: transparent;
   border: none;
-  border-radius: 8px;
+  border-radius: $radius-sm;
   cursor: pointer;
 
   &:hover {
-    background: $create-danger-bg;
+    background: $danger-surface-color;
   }
 }
 
@@ -58,16 +57,15 @@
   align-items: center;
   gap: 6px;
   padding: 0 16px;
-  font-size: 14px;
-  font-weight: 500;
-  color: #fff;
-  background: $create-dark;
+  @include typography(14px, 500);
+  color: $surface-color;
+  background: $title-color;
   border: none;
-  border-radius: $create-radius-md;
+  border-radius: $radius-md;
   cursor: pointer;
 
   &:hover {
-    background: $create-dark-hover;
+    background: $dark-hover-color;
   }
 }
 
@@ -75,7 +73,7 @@
 .hint {
   margin: 0;
   font-size: 12px;
-  color: $create-text-muted;
+  color: $muted-color;
 }
 
 .note {

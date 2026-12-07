@@ -1,15 +1,15 @@
-@use '../../../../style//general/variables.scss' as *;
+@use '../../../../style//variables/colors.scss' as *;
 
 .switch {
   margin: -8px 0 0;
   font-size: 14px;
   text-align: center;
-  color: $muted;
+  color: $muted-color;
 }
 
 .link {
   font-weight: 600;
-  color: $link;
+  color: $accent-color;
   text-decoration: none;
 
   &:hover {

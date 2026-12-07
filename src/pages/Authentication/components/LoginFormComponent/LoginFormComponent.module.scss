@@ -1,4 +1,5 @@
-@use '../../../../style//general/variables.scss' as *;
+@use '../../../../style//variables/colors.scss' as *;
+@use "../../../../style/variables/mixins" as *;
 
 .inner {
   width: 100%;
@@ -9,21 +10,18 @@
 
 .title {
   margin: 0 0 8px;
-  font-size: 34px;
-  font-weight: 700;
-  color: $text;
+  @include typography(34px, 700);
+  color: $title-color;
 }
 
 .subtitle {
   margin: 0 0 32px;
-  font-size: 15px;
-  font-weight: 400;
-  color: $muted;
+  @include typography(15px, 400);
+  color: $muted-color;
 }
 
 .form {
-  display: flex;
-  flex-direction: column;
+  @include flex-column;
   gap: 20px;
 }
 
@@ -31,10 +29,9 @@
   height: 54px;
   margin-top: 4px;
   font: inherit;
-  font-size: 16px;
-  font-weight: 600;
-  color: #fff;
-  background: linear-gradient(90deg, $green, $green-light);
+  @include typography(16px, 600);
+  color: $surface-color;
+  background: linear-gradient(90deg, $success-color, $success-bright-color);
   border: none;
   border-radius: 14px;
   cursor: pointer;
