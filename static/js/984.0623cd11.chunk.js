@@ -1,2 +1,0 @@
-"use strict";(self.webpackChunksport_project=self.webpackChunksport_project||[]).push([[984],{5984(e,r,t){t.r(r),t.d(r,{default:()=>c});var s=t(579);function c(){return(0,s.jsx)("h1",{children:"\u041f\u0440\u043e\u0444\u0456\u043b\u044c"})}}}]);
-//# sourceMappingURL=984.0623cd11.chunk.js.map
