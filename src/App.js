@@ -8,7 +8,7 @@ import { Toaster } from 'sonner';
 import { setSession } from './redux/auth/slice.js';
 import { getProfileThunk } from './redux/auth/operations.js';
 
-import { subscribeToAuthService } from './api/services/authService.js';
+import { subscribeToAuthService } from './api/services/auth.js';
 
 import { LayoutComponent } from "./components/LayoutComponent/LayoutComponent.jsx";
 import { PrivateRouteComponent } from "./components/PrivateRouteComponent/PrivateRouteComponent.jsx";

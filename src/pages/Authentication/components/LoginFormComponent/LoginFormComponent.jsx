@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 
-import { SignInService } from '../../../../api/services/authService.js';
+import { SignInService } from '../../../../api/services/auth.js';
 
 import { FormFieldComponent } from '../FormFieldComponent/FormFieldComponent.jsx';
 import { PasswordFieldComponent } from '../PasswordFieldComponent/PasswordFieldComponent.jsx';

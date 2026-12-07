@@ -1,7 +1,7 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 
-import { createGameService } from "../../api/services/gamesServices.js";
-import { addPaleyerSrvice } from "../../api/services/playersServices.js";
+import { createGameService } from "../../api/services/games.js";
+import { addPaleyerSrvice } from "../../api/services/players.js";
 
 function toTimestampTz(date, time) {
     if (!date || !time) return undefined;

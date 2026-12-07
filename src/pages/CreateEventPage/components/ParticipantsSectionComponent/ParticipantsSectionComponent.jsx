@@ -11,7 +11,7 @@ import {
   changePlayerAction
 } from "../../../../redux/create/slice.js"
 
-import { cheackPlayerService } from "../../../../api/services/playersServices.js";
+import { cheackPlayerService } from "../../../../api/services/players.js";
 
 import SectionComponent from "../SectionComponent/SectionComponent.jsx";
 import InputComponent from "../InputComponent/InputComponent.jsx";

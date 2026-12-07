@@ -4,7 +4,7 @@ import { useSelector } from "react-redux";
 import { toast } from "sonner";
 import { MapPin } from "lucide-react";
 
-import { joinToGameService } from "../../../../api/services/gamesServices.js";
+import { joinToGameService } from "../../../../api/services/games.js";
 
 import { GamePlayersComponent } from "./components/GamePlayersComponent/GamePlayersComponent.jsx";
 

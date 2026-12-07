@@ -2,7 +2,7 @@ import { useState } from 'react';
 
 import { toast } from 'sonner';
 
-import { signUpService } from '../../../../api/services/authService.js';
+import { signUpService } from '../../../../api/services/auth.js';
 
 import { FormFieldComponent } from '../FormFieldComponent/FormFieldComponent.jsx';
 import { PasswordFieldComponent } from '../PasswordFieldComponent/PasswordFieldComponent.jsx';
