@@ -1,5 +1,4 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { toast } from "sonner";
 
 import { getGamePlayersThunk } from "./playersThunks.js";
 
@@ -16,7 +15,8 @@ const playersSlice = createSlice({
                 const gameId = action.meta.arg;
                 state.playersPerGames[gameId] = {
                     players: [],
-                    status: "loading"
+                    status: "loading", // 'idle' | 'loading' | 'succeeded' | 'failed'
+                    error: null,
                 }
             })
             .addCase(getGamePlayersThunk.fulfilled, (state, { payload }) => {
@@ -24,12 +24,16 @@ const playersSlice = createSlice({
 
                 state.playersPerGames[gameId] = {
                     players,
-                    status: "succeeded"
+                    status: "succeeded",
+                    error: null,
                 }
             })
-            .addCase(getGamePlayersThunk.rejected, (state, { payload }) => {
-                toast.error("Помилка", { description: "Не вдалось завантажити гравців для гри" })
-                state.playersPerGames[payload.gameId] = { players: [], status: "rejected" }
+            .addCase(getGamePlayersThunk.rejected, (state, { meta, error }) => {
+                state.playersPerGames[meta.arg] = {
+                    players: [],
+                    status: "failed",
+                    error: error.message ?? "Не вдалося завантажити гравців",
+                };
             })
     },
 });

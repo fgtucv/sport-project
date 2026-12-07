@@ -6,7 +6,7 @@ export async function getUpcomingGamesService() {
         .select("*")
         .gt("started_at", new Date().toISOString());
 
-    if (error) return error;
+    if (error) throw new Error(error.message || "Помилка");
 
     return data;
 };
@@ -17,7 +17,7 @@ export async function getPastGamesService() {
         .select("*")
         .lt("started_at", new Date().toISOString());
 
-    if (error) throw new Error(error.message);
+    if (error) throw new Error(error.message || "Помилка");
 
     return data;
 };
@@ -27,9 +27,7 @@ export async function joinToGameService(playerId, gameId) {
         .from('game_players')
         .insert({ game_id: gameId, user_id: playerId });
 
-    if (error) {
-        throw error;
-    };
+    if (error) throw new Error(error.message || "Помилка");
 
     return { success: true };
 };
@@ -41,7 +39,7 @@ export async function createGameService(newGame) {
         .select('id')
         .single();
 
-    if (error) throw error;
+    if (error) throw new Error(error.message || "Помилка");
 
     return { gameId: data, success: true };
 };
@@ -53,7 +51,7 @@ export async function getMyUpcomingService(playerId) {
         .eq("game_players.user_id", playerId)
         .gt("started_at", new Date().toISOString());
 
-    if (error) return error;
+    if (error) throw new Error(error.message || "Помилка");
 
     return data;
 };

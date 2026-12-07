@@ -6,7 +6,7 @@ export async function getGamePlayers(gameId) {
         .select('user_id, team, profiles(id, nickname, avatar_url, first_name, last_name)')
         .eq('game_id', gameId);
 
-    if (error) return error;
+    if (error) throw new Error(error.message || "Помилка");
 
     return { gameId, players };
 };
@@ -17,7 +17,7 @@ export async function cheackPlayerService(nickname) {
         .select('id')
         .eq('nickname', nickname);
 
-    if (error) throw error;
+    if (error) throw new Error(error.message || "Помилка");
     if (!data || data.length === 0) throw new Error("Player is not found");
 
     return { success: true, player: { id: data[0].id, nickname } };
@@ -32,7 +32,7 @@ export async function addPaleyerSrvice(players, gameId) {
         .from('game_players')
         .insert(formatedPleyrs);
 
-    if (error) throw error;
+    if (error) throw new Error(error.message || "Помилка");
 
     return { success: true };
 };

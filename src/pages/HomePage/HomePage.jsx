@@ -1,3 +1,5 @@
+import { LoadingComponent } from "../../components/LoadingComponent/LoadingComponent.jsx";
+import { ErrorComponent } from "../../components/ErrorComponent/ErrorComponent.jsx";
 import { useEffect, useState, useMemo } from "react";
 
 import { useDispatch, useSelector } from "react-redux";
@@ -9,10 +11,10 @@ import {
     selectUpcomingError
 } from "../../redux/slices/gamesSlice/selectors.js";
 
-import { Container } from "../../components/Container/Container.jsx";
-import { MainTitle } from "../../components/MainTitle/MainTitle.jsx";
-import { DateItem } from "./components/DateItem/DateItem.jsx";
-import { GameItem } from "./components/GameItem/GameItem.jsx";
+import { ContainerComponent } from "../../components/ContainerComponent/ContainerComponent.jsx";
+import { MainTitleComponent } from "../../components/MainTitleComponent/MainTitleComponent.jsx";
+import { DateItemComponent } from "./components/DateItemComponent/DateItemComponent.jsx";
+import { GameItemComponent } from "./components/GameItemComponent/GameItemComponent.jsx";
 
 import { TEXT_DATA, SPORT_FILTERS, getUpcomingDays } from "./HomePage.constants.js";
 
@@ -38,7 +40,7 @@ export default function HomePage() {
 
     const days = useMemo(() => getUpcomingDays(14), []);
 
-    useEffect(() => { dispatch(getUpcomingGamesThunk()) }, []);
+    useEffect(() => { dispatch(getUpcomingGamesThunk()) }, [dispatch]);
 
     const filteredGames = useMemo(() => {
         if (category === "all") return games;
@@ -50,8 +52,8 @@ export default function HomePage() {
 
     return (
         <section className={style.main}>
-            <Container>
-                <MainTitle text={TEXT_DATA} />
+            <ContainerComponent>
+                <MainTitleComponent text={TEXT_DATA} />
 
                 <div className={style.filter}>
                     <div className={style.filterButtons} role="group" aria-label="Вид спорту">
@@ -68,7 +70,7 @@ export default function HomePage() {
                         ))}
                     </div>
 
-                    {!(status === 'loading') && !error && (
+                    {status === 'succeeded' && (
                         <span className={style.filterCount}>
                             Знайдено {filteredGames.length} {gamesWord(filteredGames.length)}
                         </span>
@@ -77,31 +79,35 @@ export default function HomePage() {
 
                 <ul className={style.mainDates}>
                     {days.map((day) => (
-                        <DateItem day={day} key={day.id} />
+                        <DateItemComponent day={day} key={day.id} />
                     ))}
                 </ul>
 
                 <div className={style.placeholder}>Вибір дня поки недоступний: функцію треба додати.</div>
 
-                {(status === 'loading') && <p className={style.status}>Завантаження ігор…</p>}
-                {!(status === 'loading') && error && (
-                    <p className={`${style.status} ${style.statusError}`}>Не вдалося завантажити ігри: {error}</p>
+                {(status === 'idle' || status === 'loading') && <LoadingComponent title="Завантажуємо ігри…" />}
+                {status === 'failed' && (
+                    <ErrorComponent
+                        title="Не вдалося завантажити ігри"
+                        error={error}
+                        onRetry={() => dispatch(getUpcomingGamesThunk())}
+                    />
                 )}
-                {!(status === 'loading') && !error && filteredGames.length === 0 && (
+                {status === 'succeeded' && filteredGames.length === 0 && (
                     <p className={style.status}>Ігор за цим фільтром поки немає.</p>
                 )}
 
-                {!(status === 'loading') && !error && filteredGames.length > 0 && (
+                {status === 'succeeded' && filteredGames.length > 0 && (
                     <ul className={style.games}>
                         {filteredGames.map((game) => (
-                            <GameItem
+                            <GameItemComponent
                                 key={game.id}
                                 obj={game}
                             />
                         ))}
                     </ul>
                 )}
-            </Container>
+            </ContainerComponent>
         </section>
     );
 }

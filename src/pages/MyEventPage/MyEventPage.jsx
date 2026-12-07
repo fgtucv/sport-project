@@ -1,3 +1,5 @@
+import { LoadingComponent } from "../../components/LoadingComponent/LoadingComponent.jsx";
+import { ErrorComponent } from "../../components/ErrorComponent/ErrorComponent.jsx";
 import { useEffect } from "react";
 
 import { useNavigate } from "react-router-dom";
@@ -10,11 +12,11 @@ import {
     selectPastError
 } from "../../redux/slices/gamesSlice/selectors.js";
 
-import { Container } from "../../components/Container/Container.jsx";
-import { MainTitle } from "../../components/MainTitle/MainTitle.jsx";
-import { NoData } from "../../components/NoData/NoData.jsx";
-import { EventFilter } from "./components/EventFilter/EventFilter.jsx";
-import { MyEventItem } from "./components/MyEventItem/MyEventItem.jsx";
+import { ContainerComponent } from "../../components/ContainerComponent/ContainerComponent.jsx";
+import { MainTitleComponent } from "../../components/MainTitleComponent/MainTitleComponent.jsx";
+import { NoDataComponent } from "../../components/NoDataComponent/NoDataComponent.jsx";
+import { EventFilterComponent } from "./components/EventFilterComponent/EventFilterComponent.jsx";
+import { MyEventItemComponent } from "./components/MyEventItemComponent/MyEventItemComponent.jsx";
 
 import { TEXT_DATA } from "./MyEventPage.constants.js";
 
@@ -25,32 +27,43 @@ export default function MyEventPage() {
     const dispatch = useDispatch();
 
     const session = useSelector((s) => s.auth.session);
+    const initialized = useSelector((s) => s.auth.initialized);
     const games = useSelector(selectPastGames);
     const status = useSelector(selectPastStatus);
     const error = useSelector(selectPastError);
 
     useEffect(() => {
+        if (!initialized) return;
         if (!session) {
             navigate('/login');
             return;
         }
 
         dispatch(getPastGamesThunk(session.user.id))
-    }, [])
+    }, [dispatch, initialized, navigate, session])
 
     return (
         <section className={style.myEvent}>
-            <Container>
-                <MainTitle text={TEXT_DATA} />
-                <EventFilter />
-                <ul className={style.myEventGames}>
-                    {games && games.length > 0 ? (
-                        games.map((obj) => <MyEventItem key={obj.id} obj={obj} />)
-                    ) : (
-                        <NoData />
-                    )}
-                </ul>
-            </Container>
+            <ContainerComponent>
+                <MainTitleComponent text={TEXT_DATA} />
+                <EventFilterComponent />
+                {(!initialized || status === "loading") && <LoadingComponent title="Завантажуємо ваші події…" />}
+                {session && status === "failed" && (
+                    <ErrorComponent
+                        title="Не вдалося завантажити події"
+                        error={error}
+                        onRetry={() => dispatch(getPastGamesThunk(session.user.id))}
+                        showHomeLink
+                    />
+                )}
+                {status === "succeeded" && (
+                    <ul className={style.myEventGames}>
+                        {games.length > 0
+                            ? games.map((obj) => <MyEventItemComponent key={obj.id} obj={obj} />)
+                            : <NoDataComponent />}
+                    </ul>
+                )}
+            </ContainerComponent>
         </section >
     );
 };

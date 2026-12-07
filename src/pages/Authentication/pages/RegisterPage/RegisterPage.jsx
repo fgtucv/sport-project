@@ -1,20 +1,20 @@
 // pages/RegisterPage.jsx
-import { AuthLayout } from '../../components/AuthLauot/AuthLauot.jsx';
-import { BrandPanel } from '../../components/BrandPanel/BrandPanel';
-import { RegisterForm } from '../../components/RegisterFrom/RegisterFrom.jsx';
+import { AuthLayoutComponent } from '../../components/AuthLayoutComponent/AuthLayoutComponent.jsx';
+import { BrandPanelComponent } from '../../components/BrandPanelComponent/BrandPanelComponent.jsx';
+import { RegisterFormComponent } from '../../components/RegisterFormComponent/RegisterFormComponent.jsx';
 
 export default function RegisterPage () {
   return (
-    <AuthLayout
+    <AuthLayoutComponent
       brand={
-        <BrandPanel
+        <BrandPanelComponent
           title="Твоя команда"
           accent="чекає на корті."
           text="Створіть акаунт і знаходьте ігри поруч за хвилину."
         />
       }
     >
-      <RegisterForm />
-    </AuthLayout>
+      <RegisterFormComponent />
+    </AuthLayoutComponent>
   );
 }

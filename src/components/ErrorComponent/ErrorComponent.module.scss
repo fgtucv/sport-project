@@ -1,0 +1,113 @@
+@use "../../style/general/variables" as *;
+
+.panel,
+.compact {
+    min-width: 0;
+    border: 1px solid $color-gray-200;
+    border-radius: 16px;
+    background: $color-white;
+    color: $color-gray-900;
+    text-align: center;
+}
+
+.panel {
+    display: grid;
+    align-content: center;
+    gap: 28px;
+    min-height: 368px;
+    padding: 32px 16px;
+}
+
+.compact {
+    padding: 12px;
+}
+
+.message {
+    display: grid;
+    justify-items: center;
+    gap: 10px;
+    overflow-wrap: anywhere;
+}
+
+.icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 10px;
+    border-radius: 50%;
+    background: $color-red-surface;
+    color: $color-red-600;
+}
+
+.compact .icon {
+    width: 32px;
+    height: 32px;
+    margin-bottom: 0;
+}
+
+.title,
+.description,
+.details {
+    margin: 0;
+}
+
+.title {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.compact .title {
+    font-size: 15px;
+}
+
+.description,
+.details {
+    color: $label;
+    line-height: 1.5;
+}
+
+.details {
+    font-size: 14px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.compact .actions {
+    margin-top: 12px;
+}
+
+.retry,
+.home {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 24px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.retry {
+    cursor: pointer;
+    background: $color-green-500;
+    color: $color-gray-900;
+
+    &:hover { background: $color-green-600-alt; }
+}
+
+.home {
+    border-color: $color-gray-250;
+    color: $color-gray-900;
+
+    &:hover { background: $color-gray-50; }
+}

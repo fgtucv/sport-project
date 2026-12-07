@@ -1,0 +1,42 @@
+import { useSelector } from "react-redux";
+
+import notFoundAvatar from "../../../../assets/userNotFound.svg";
+
+import style from "./AuthLeftBlockComponent.module.scss";
+
+
+export const AuthLeftBlockComponent = () => {
+    const avatar = useSelector((state) => state.auth.profile?.avatar_url) || notFoundAvatar;
+
+    return (
+        <div className={style.avatarDiv}>
+            <img className={style.avatar} src={avatar} alt="мій аватар" />
+        </div>
+        // <ul className={style.list}>
+        //     <li>
+        //         <Link to="*">
+        //             <MessageSquare
+        //                 size={24}
+        //                 color="#111827"
+        //             />
+        //         </Link>
+        //     </li>
+        //     <li>
+        //         <Link to="*">
+        //             <Settings
+        //                 size={24}
+        //                 color="#111827"
+        //             />
+        //         </Link>
+        //     </li>
+        //     <li>
+        //         <Link to="*">
+        //             <CircleUserRound
+        //                 size={24}
+        //                 color="#111827"
+        //             />
+        //         </Link>
+        //     </li>
+        // </ul>
+    )
+};

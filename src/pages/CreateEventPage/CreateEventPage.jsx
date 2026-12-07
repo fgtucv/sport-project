@@ -1,107 +1,43 @@
+import { LoadingComponent } from "../../components/LoadingComponent/LoadingComponent.jsx";
+import { ErrorComponent } from "../../components/ErrorComponent/ErrorComponent.jsx";
 import { useEffect } from "react";
 
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
 import { toast } from "sonner";
 
-import { createGameService } from "../../api/services/gamesServices.js";
-import { addPaleyerSrvice } from "../../api/services/playersServices.js";
+import { createEventThunk } from "../../redux/slices/createEventSlice/createEventThunk.js";
 
-import EventTypeSection from "./components/EventTypeSection/EventTypeSection";
-import SportLevelSection from "./components/SportLevelSection/SportLevelSection";
-import DetailsSection from "./components/DetailsSection/DetailsSection";
-import PlayersCountSection from "./components/PlayersCountSection/PlayersCountSection";
-import ParticipantsSection from "./components/ParticipantsSection/ParticipantsSection";
+import EventTypeSectionComponent from "./components/EventTypeSectionComponent/EventTypeSectionComponent.jsx";
+import SportLevelSectionComponent from "./components/SportLevelSectionComponent/SportLevelSectionComponent.jsx";
+import DetailsSectionComponent from "./components/DetailsSectionComponent/DetailsSectionComponent.jsx";
+import PlayersCountSectionComponent from "./components/PlayersCountSectionComponent/PlayersCountSectionComponent.jsx";
+import ParticipantsSectionComponent from "./components/ParticipantsSectionComponent/ParticipantsSectionComponent.jsx";
 
 import styles from "./CreateEventPage.module.scss";
 
-function toTimestampTz(date, time) {
-  if (!date || !time) return;
-
-  const [year, month, day] = date.split("-").map(Number);
-  const [hours, minutes] = time.split(":").map(Number);
-
-  const fullDate = new Date(year, month - 1, day, hours, minutes, 0, 0);
-
-  return fullDate.toISOString();
-}
-
 export default function CreateEventPage() {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  const { session, initialized } = useSelector((state) => state.auth);
+  const { status, error, playersError } = useSelector((state) => state.create);
 
-  const session = useSelector((s) => s.auth.session);
-  const newGameObj = useSelector((s) => s.create.form);
-  const addedPalyers = useSelector((s) => s.create.players);
+  useEffect(() => {
+    if (initialized && !session) navigate("/login");
+  }, [initialized, navigate, session]);
 
-  useEffect(() => { if (!session) navigate("/login") }, [session]);
+  const handleSubmit = async (event) => {
+    event.preventDefault();
 
-  const formatedData = (obj) => {
-    return {
-      host_id: session.user.id,
-      sport: obj.sport,
-      type: obj.type,
-      location: obj.location,
-      court: obj.court,
-      started_at: toTimestampTz(obj.started_at_date, obj.started_at_time),
-      duration_time: obj.duration_time,
-      price: obj.price,
-      currency: "€",
-      max_players: obj.max_players,
-      level_min: obj.level_min,
-      strict_level: obj.strict_level,
-    }
-  };
+    if (!session || status === "loading") return;
 
-  const createGameFetch = async (game) => {
-    try {
-      const { gameId, success } = await createGameService(game);
-
-      console.log(gameId.id)
-
-      if (success) return { isGameAdded: true, gameId: gameId.id };
-    } catch (e) {
-      return { isGameAdded: false };
-    }
-  }
-
-  const addedPlayersFetch = async (playersArr, gameId) => {
-    try {
-      const { success } = await addPaleyerSrvice(playersArr, gameId);
-
-      if (success) return true;
-    } catch (e) {
-      return false;
-    }
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    if (!newGameObj || !addedPalyers) {
-      toast.error("Невдолось дістати параметри гри",
-        { description: "Будь ласка спробуйте пізніше" })
-      return;
-    }
-
-    const formatedGameObj = formatedData(newGameObj);
-
-    const { isGameAdded, gameId } = await createGameFetch(formatedGameObj);
-
-    if (isGameAdded) {
+    const result = await dispatch(createEventThunk());
+    if (createEventThunk.fulfilled.match(result)) {
       toast.success("Ви успішно створили гру");
-
-      const isPlayerAdded = await addedPlayersFetch(addedPalyers, gameId);
-
-      if (isPlayerAdded) toast.success("Всіх гравців успішно додано");
-      if (!isPlayerAdded) toast.warning("Невдалось додати гравців, але гра створена");
-
-      return;
-    } else {
-      toast.error("Поимилка при надсилані гри",
-        { description: "Будь ласка спробуйте пізніше" })
-
-      return;
+      if (!result.payload.playersError && result.payload.playersAdded) {
+        toast.success("Всіх гравців успішно додано");
+      }
     }
   };
 
@@ -111,13 +47,22 @@ export default function CreateEventPage() {
         <h1 className={styles.title}>Створити подію</h1>
 
         <form onSubmit={handleSubmit} className={styles.form}>
-          <EventTypeSection />
-          <SportLevelSection />
-          <DetailsSection />
-          <PlayersCountSection />
-          <ParticipantsSection />
+          <EventTypeSectionComponent />
+          <SportLevelSectionComponent />
+          <DetailsSectionComponent />
+          <PlayersCountSectionComponent />
+          <ParticipantsSectionComponent />
 
-          <button type="submit" className={styles.submit}>
+          {status === "loading" && <LoadingComponent title="Створюємо подію…" compact />}
+          {status === "failed" && <ErrorComponent title="Не вдалося створити подію" error={error} compact />}
+          {status === "succeeded" && playersError && (
+            <ErrorComponent
+              title="Гру створено, але не вдалося додати гравців"
+              error={playersError}
+              compact
+            />
+          )}
+          <button type="submit" className={styles.submit} disabled={!session || status === "loading"}>
             Створити
           </button>
         </form>

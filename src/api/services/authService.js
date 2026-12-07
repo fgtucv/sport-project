@@ -7,7 +7,7 @@ export async function signUpService({ email, password, profile }) {
         options: { data: profile }
     });
 
-    if (error) throw error;
+    if (error) throw new Error(error.message || "Помилка");
 
     return data;
 };
@@ -18,7 +18,7 @@ export async function SignInService({ email, password }) {
         password
     });
 
-    if (error) throw error;
+    if (error) throw new Error(error.message || "Помилка");
 
     return data;
 };
@@ -26,13 +26,13 @@ export async function SignInService({ email, password }) {
 export async function signOutService() {
     const { error } = await supabase.auth.signOut();
 
-    if (error) throw error;
+    if (error) throw new Error(error.message || "Помилка");
 };
 
 export async function getSessionService() {
     const { data: { session }, error } = await supabase.auth.getSession();
 
-    if (error) throw error;
+    if (error) throw new Error(error.message || "Помилка");
 
     return session;
 };
@@ -41,7 +41,7 @@ export async function getProfileService(userId) {
     const { data, error } = await supabase
         .from("profiles").select("*").eq("id", userId).single();
 
-    if (error) throw error;
+    if (error) throw new Error(error.message || "Помилка");
 
     return data;
 };

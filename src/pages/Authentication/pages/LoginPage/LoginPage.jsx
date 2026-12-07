@@ -1,20 +1,20 @@
 // pages/LoginPage.jsx
-import { AuthLayout } from '../../components/AuthLauot/AuthLauot.jsx';
-import { BrandPanel } from '../../components/BrandPanel/BrandPanel.jsx';
-import { LoginForm } from '../../components/LoginForm/LoginForm.jsx';
+import { AuthLayoutComponent } from '../../components/AuthLayoutComponent/AuthLayoutComponent.jsx';
+import { BrandPanelComponent } from '../../components/BrandPanelComponent/BrandPanelComponent.jsx';
+import { LoginFormComponent } from '../../components/LoginFormComponent/LoginFormComponent.jsx';
 
 export default function LoginPage() {
     return (
-        <AuthLayout
+        <AuthLayoutComponent
             brand={
-                <BrandPanel
+                <BrandPanelComponent
                     title="Грай. Змагайся."
                     accent="Перемагай."
                     text="Усі ваші матчі, події та статистика — в одному місці."
                 />
             }
         >
-            <LoginForm />
-        </AuthLayout>
+            <LoginFormComponent />
+        </AuthLayoutComponent>
     );
 }

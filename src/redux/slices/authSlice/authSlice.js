@@ -1,5 +1,4 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { toast } from "sonner";
 
 import { getProfileThunk } from "./authThunks.js";
 
@@ -8,11 +7,8 @@ const initialState = {
     session: null,
     initialized: false,
 
-    authError: null,
-    authLoading: false,
-
     profileError: null,
-    profileLoading: false,
+    profileStatus: "idle", // 'idle' | 'loading' | 'succeeded' | 'failed'
 };
 
 const authSlice = createSlice({
@@ -20,35 +16,32 @@ const authSlice = createSlice({
     initialState,
     reducers: {
         setSession: (state, { payload }) => {
-            state.session = payload
-            state.initialized = true
-
-            if (payload) {
-                if (!state.profile) state.profileLoading = true;
-            } else {
+            if (state.session?.user?.id !== payload?.user?.id) {
                 state.profile = null;
-                state.profileLoading = false;
+                state.profileStatus = "idle";
                 state.profileError = null;
-                state.authLoading = false;
-                state.authError = null;
             }
+
+            state.session = payload;
+            state.initialized = true;
         }
     },
     extraReducers: (builder) => {
         builder
             .addCase(getProfileThunk.pending, (state) => {
-                state.profileLoading = true
+                state.profileStatus = "loading"
                 state.profileError = null
             })
-            .addCase(getProfileThunk.fulfilled, (state, { payload }) => {
+            .addCase(getProfileThunk.fulfilled, (state, { payload, meta }) => {
+                if (state.session?.user?.id !== meta.arg) return;
                 state.profile = payload
-                state.profileLoading = false
+                state.profileStatus = "succeeded"
                 state.profileError = null
             })
-            .addCase(getProfileThunk.rejected, (state, { payload }) => {
-                toast.error("Помилка", { description: "Не вдалось завантажити ваш профіль" })
-                state.profileError = payload
-                state.profileLoading = false
+            .addCase(getProfileThunk.rejected, (state, { error, meta }) => {
+                if (state.session?.user?.id !== meta.arg) return;
+                state.profileError = error.message ?? "Не вдалося завантажити профіль"
+                state.profileStatus = "failed"
                 state.profile = null
             })
     }

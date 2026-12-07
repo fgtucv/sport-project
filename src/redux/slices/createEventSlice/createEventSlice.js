@@ -1,7 +1,9 @@
-import { createSlice, legacy_createStore } from "@reduxjs/toolkit";
+import { createSlice } from "@reduxjs/toolkit";
 
 
-const innitialFormState = {
+import { createEventThunk } from "./createEventThunk.js";
+
+const initialFormState = {
     sport: "padel",
     type: "game",
     location: "",
@@ -16,9 +18,11 @@ const innitialFormState = {
 };
 
 const initialState = {
-    form: { ...innitialFormState },
+    form: { ...initialFormState },
     players: [],
-    status: "idle" // 'idle' | 'loading' | 'succeeded' | 'failed'
+    error: null,
+    playersError: null,
+    status: "idle", // 'idle' | 'loading' | 'succeeded' | 'failed'
 };
 
 const createEventSlice = createSlice({
@@ -53,7 +57,23 @@ const createEventSlice = createSlice({
 
             state.players = newPlayers
         },
-    }
+    },
+    extraReducers: (builder) => {
+        builder
+            .addCase(createEventThunk.pending, (state) => {
+                state.status = "loading";
+                state.error = null;
+                state.playersError = null;
+            })
+            .addCase(createEventThunk.fulfilled, (state, { payload }) => {
+                state.status = "succeeded";
+                state.playersError = payload.playersError;
+            })
+            .addCase(createEventThunk.rejected, (state, { error }) => {
+                state.status = "failed";
+                state.error = error.message ?? "Не вдалося створити гру";
+            });
+    },
 });
 
 export const {
