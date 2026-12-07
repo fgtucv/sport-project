@@ -1,0 +1,1 @@
+{"version":3,"file":"static/js/984.4af041d8.chunk.js","mappings":"qJAAe,SAASA,IACpB,OACIC,EAAAA,EAAAA,KAAA,MAAAC,SAAI,8CAEZ","sources":["pages/ProfilePage/ProfilePage.jsx"],"sourcesContent":["export default function ProfilePage() {\n    return (\n        <h1>Профіль</h1>\n    )\n}"],"names":["ProfilePage","_jsx","children"],"sourceRoot":""}
