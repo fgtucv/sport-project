@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { ContainerComponent } from "../../components/ContainerComponent/ContainerComponent.jsx";
 import { ErrorComponent } from "../../components/ErrorComponent/ErrorComponent.jsx";
 import { LoadingComponent } from "../../components/LoadingComponent/LoadingComponent.jsx";
-import { getProfileThunk } from "../../redux/slices/authSlice/authThunks.js";
+import { getProfileThunk } from "../../redux/auth/operations.js";
 
 export default function ProfilePage() {
     const dispatch = useDispatch();

@@ -5,12 +5,12 @@ import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useLocation, useParams } from "react-router-dom";
 
-import { getPastGamesThunk } from "../../redux/slices/gamesSlice/gamesThunks.js";
+import { getPastGamesThunk } from "../../redux/games/operations.js";
 import {
     selectPastError,
     selectPastGames,
     selectPastStatus,
-} from "../../redux/slices/gamesSlice/selectors.js";
+} from "../../redux/games/selectors.js";
 
 export default function SingleMyEventPage() {
     const dispatch = useDispatch();

@@ -9,7 +9,7 @@ import {
   setPrice,
   setLocation,
   setCourt
-} from "../../../../redux/slices/createEventSlice/createEventSlice.js";
+} from "../../../../redux/create/slice.js";
 
 import SectionComponent from "../SectionComponent/SectionComponent.jsx";
 import FieldComponent from "../FieldComponent/FieldComponent.jsx";

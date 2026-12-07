@@ -5,8 +5,8 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 
-import { getGamePlayersThunk } from "../../../../redux/slices/playersSlice/playersThunks.js";
-import { selectGamePlayers, selectGamePlayersError, selectGamePlayersStatus } from "../../../../redux/slices/playersSlice/selectors.js";
+import { getGamePlayersThunk } from "../../../../redux/players/operations.js";
+import { selectGamePlayers, selectGamePlayersError, selectGamePlayersStatus } from "../../../../redux/players/selectors.js";
 
 import { DraftCardComponent } from "../DraftCardComponent/DraftCardComponent.jsx";
 import { GameCardHeaderComponent } from "../GameCardHeaderComponent/GameCardHeaderComponent.jsx";

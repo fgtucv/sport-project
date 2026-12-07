@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-import { getUpcomingGamesThunk, getPastGamesThunk } from "./gamesThunks.js";
+import { getUpcomingGamesThunk, getPastGamesThunk } from "./operations.js";
 
 const initialState = {
     upcoming: {

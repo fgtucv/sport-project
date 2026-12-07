@@ -2,9 +2,9 @@ import { useEffect } from "react";
 
 import { useDispatch, useSelector } from "react-redux";
 
-import { getGamePlayersThunk } from "../../../../../../redux/slices/playersSlice/playersThunks.js";
+import { getGamePlayersThunk } from "../../../../../../redux/players/operations.js";
 
-import { selectGamePlayers, selectGamePlayersStatus } from "../../../../../../redux/slices/playersSlice/selectors.js";
+import { selectGamePlayers, selectGamePlayersStatus } from "../../../../../../redux/players/selectors.js";
 
 import { PlayersComponent } from "../../../../../../components/PlayersComponent/PlayersComponent.jsx";
 

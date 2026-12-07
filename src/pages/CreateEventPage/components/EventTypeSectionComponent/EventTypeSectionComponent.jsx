@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
 
-import { setType } from "../../../../redux/slices/createEventSlice/createEventSlice.js";
+import { setType } from "../../../../redux/create/slice.js";
 
 import SectionComponent from "../SectionComponent/SectionComponent.jsx";
 import SegmentedControlComponent from "../SegmentedControlComponent/SegmentedControlComponent.jsx";

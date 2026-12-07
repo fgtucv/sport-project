@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-import { getGamePlayersThunk } from "./playersThunks.js";
+import { getGamePlayersThunk } from "./operations.js";
 
 const initialState = {
     playersPerGames: {},

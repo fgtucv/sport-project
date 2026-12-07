@@ -9,7 +9,7 @@ import {
   addPlayerAction,
   deletePlayerAction,
   changePlayerAction
-} from "../../../../redux/slices/createEventSlice/createEventSlice.js"
+} from "../../../../redux/create/slice.js"
 
 import { cheackPlayerService } from "../../../../api/services/playersServices.js";
 

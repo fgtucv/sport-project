@@ -1,9 +1,9 @@
 import { LoadingComponent } from "../LoadingComponent/LoadingComponent.jsx";
 import { ErrorComponent } from "../ErrorComponent/ErrorComponent.jsx";
-import { getGamePlayersThunk } from "../../redux/slices/playersSlice/playersThunks.js";
+import { getGamePlayersThunk } from "../../redux/players/operations.js";
 import { useDispatch, useSelector } from "react-redux";
 
-import { selectGamePlayers, selectGamePlayersError, selectGamePlayersStatus } from "../../redux/slices/playersSlice/selectors.js";
+import { selectGamePlayers, selectGamePlayersError, selectGamePlayersStatus } from "../../redux/players/selectors.js";
 
 import { PlayerComponent } from "./components/PlayerComponent/PlayerComponent.jsx";
 

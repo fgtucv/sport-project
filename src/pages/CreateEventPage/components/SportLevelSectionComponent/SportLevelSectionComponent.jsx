@@ -2,7 +2,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { ShieldAlert } from "lucide-react";
 
-import { setSport, setMinLevel, setStrict } from "../../../../redux/slices/createEventSlice/createEventSlice.js";
+import { setSport, setMinLevel, setStrict } from "../../../../redux/create/slice.js";
 
 import SectionComponent from "../SectionComponent/SectionComponent.jsx";
 import FieldComponent from "../FieldComponent/FieldComponent.jsx";

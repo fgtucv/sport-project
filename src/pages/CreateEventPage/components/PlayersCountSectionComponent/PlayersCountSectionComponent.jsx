@@ -2,7 +2,7 @@ import { useSelector, useDispatch } from "react-redux";
 
 import { Users } from "lucide-react";
 
-import { setMaxPlayers } from "../../../../redux/slices/createEventSlice/createEventSlice.js";
+import { setMaxPlayers } from "../../../../redux/create/slice.js";
 
 import SectionComponent from "../SectionComponent/SectionComponent.jsx";
 

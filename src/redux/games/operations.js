@@ -1,6 +1,6 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 
-import { getUpcomingGamesService, getPastGamesService } from "../../../api/services/gamesServices.js";
+import { getUpcomingGamesService, getPastGamesService } from "../../api/services/gamesServices.js";
 
 export const getUpcomingGamesThunk = createAsyncThunk("games/getGamesThunk", () => {
     return getUpcomingGamesService();

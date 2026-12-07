@@ -1,9 +1,9 @@
 import { configureStore } from "@reduxjs/toolkit";
 
-import { gamesReducers } from "./slices/gamesSlice/gamesSlice.js";
-import { authReducer } from "./slices/authSlice/authSlice.js";
-import { playersReducer } from "./slices/playersSlice/playersSlice.js";
-import { createEventReducer } from "./slices/createEventSlice/createEventSlice.js";
+import { gamesReducers } from "./games/slice.js";
+import { authReducer } from "./auth/slice.js";
+import { playersReducer } from "./players/slice.js";
+import { createEventReducer } from "./create/slice.js";
 
 export const store = configureStore({
     reducer: {

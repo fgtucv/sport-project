@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-import { getProfileThunk } from "./authThunks.js";
+import { getProfileThunk } from "./operations.js";
 
 const initialState = {
     profile: null,

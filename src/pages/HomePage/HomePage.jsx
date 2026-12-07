@@ -4,12 +4,12 @@ import { useEffect, useState, useMemo } from "react";
 
 import { useDispatch, useSelector } from "react-redux";
 
-import { getUpcomingGamesThunk } from "../../redux/slices/gamesSlice/gamesThunks.js";
+import { getUpcomingGamesThunk } from "../../redux/games/operations.js";
 import {
     selectUpcomingGames,
     selectUpcomingStatus,
     selectUpcomingError
-} from "../../redux/slices/gamesSlice/selectors.js";
+} from "../../redux/games/selectors.js";
 
 import { ContainerComponent } from "../../components/ContainerComponent/ContainerComponent.jsx";
 import { MainTitleComponent } from "../../components/MainTitleComponent/MainTitleComponent.jsx";

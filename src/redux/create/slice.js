@@ -1,7 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 
 
-import { createEventThunk } from "./createEventThunk.js";
+import { createEventThunk } from "./operations.js";
 
 const initialFormState = {
     sport: "padel",

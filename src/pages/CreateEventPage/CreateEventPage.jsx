@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { toast } from "sonner";
 
-import { createEventThunk } from "../../redux/slices/createEventSlice/createEventThunk.js";
+import { createEventThunk } from "../../redux/create/operations.js";
 
 import EventTypeSectionComponent from "./components/EventTypeSectionComponent/EventTypeSectionComponent.jsx";
 import SportLevelSectionComponent from "./components/SportLevelSectionComponent/SportLevelSectionComponent.jsx";
