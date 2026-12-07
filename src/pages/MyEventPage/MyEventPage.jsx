@@ -47,22 +47,24 @@ export default function MyEventPage() {
             <ContainerComponent>
                 <MainTitleComponent text={TEXT_DATA} />
                 <EventFilterComponent />
-                {(!initialized || status === "loading") && <LoadingComponent title="Завантажуємо ваші події…" />}
-                {session && status === "failed" && (
-                    <ErrorComponent
-                        title="Не вдалося завантажити події"
-                        error={error}
-                        onRetry={() => dispatch(getPastGamesThunk(session.user.id))}
-                        showHomeLink
-                    />
-                )}
-                {status === "succeeded" && (
-                    <ul className={style.myEventGames}>
-                        {games.length > 0
-                            ? games.map((obj) => <MyEventItemComponent key={obj.id} obj={obj} />)
-                            : <NoDataComponent />}
-                    </ul>
-                )}
+                <section className={style.listRegion} aria-label="Список подій">
+                    {(!initialized || (session && (status === "idle" || status === "loading"))) && <LoadingComponent title="Завантажуємо ваші події…" />}
+                    {session && status === "failed" && (
+                        <ErrorComponent
+                            title="Не вдалося завантажити події"
+                            error={error}
+                            onRetry={() => dispatch(getPastGamesThunk(session.user.id))}
+                            showHomeLink
+                        />
+                    )}
+                    {session && status === "succeeded" && (
+                        games.length > 0 ? (
+                            <ul className={style.myEventGames}>
+                                {games.map((obj) => <MyEventItemComponent key={obj.id} obj={obj} />)}
+                            </ul>
+                        ) : <NoDataComponent />
+                    )}
+                </section>
             </ContainerComponent>
         </section >
     );

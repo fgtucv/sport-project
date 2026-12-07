@@ -3,7 +3,16 @@ import { ScoreColumnComponent } from "./components/ScoreColumnComponent/ScoreCol
 
 import style from "./MatchPanelComponent.module.scss";
 
-export const MatchPanelComponent = ({ result, gameId, teamA, teamB, participants, score, scoreCaption }) => {
+export const MatchPanelComponent = ({ result, gameId, teamA, teamB, participants, score, scoreCaption, playersFeedback }) => {
+    if (playersFeedback) {
+        return (
+            <div className={`${style.panel} ${style.panelFeedback}`}>
+                <ScoreColumnComponent score={score} caption={scoreCaption} />
+                {playersFeedback}
+            </div>
+        );
+    }
+
     if (result === "draw") {
         return (
             <div className={`${style.panel} ${style.panelDraw}`}>

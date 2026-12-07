@@ -11,6 +11,11 @@
     border-radius: 12px;
 }
 
+.panelFeedback {
+    flex-direction: column;
+    align-items: stretch;
+}
+
 .panelDraw {
     padding-inline: 16px;
 }

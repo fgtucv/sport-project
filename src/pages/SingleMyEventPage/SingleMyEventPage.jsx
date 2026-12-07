@@ -1,3 +1,4 @@
+import { ContainerComponent } from "../../components/ContainerComponent/ContainerComponent.jsx";
 import { LoadingComponent } from "../../components/LoadingComponent/LoadingComponent.jsx";
 import { ErrorComponent } from "../../components/ErrorComponent/ErrorComponent.jsx";
 import { useEffect } from "react";
@@ -27,31 +28,37 @@ export default function SingleMyEventPage() {
         }
     }, [dispatch, status, userId]);
 
-    if (!initialized) return <LoadingComponent title="Завантажуємо подію…" />;
-    if (!userId) return <Link to="/login">Увійти, щоб переглянути гру</Link>;
-    if (status === "idle" || status === "loading") return <LoadingComponent title="Завантажуємо подію…" />;
-    if (status === "failed") {
-        return (
-            <ErrorComponent
-                title="Не вдалося завантажити подію"
-                error={error}
-                onRetry={() => dispatch(getPastGamesThunk(userId))}
-                showHomeLink
-            />
-        );
-    }
-
-    const game = games.find((game) => String(game.id) === eventId);
-    if (!game) return <h1>Гра недоступна</h1>;
-
     const fromLocation = location.state?.from ?? "/my-events";
+    const game = games.find((game) => String(game.id) === eventId);
 
     return (
-        <div>
+        <ContainerComponent>
             <Link to={fromLocation}>Назад</Link>
-            <h2>{game.sport}</h2>
-            <p>{new Date(game.started_at).toLocaleString("uk-UA")}</p>
-            <p>{game.location}</p>
-        </div>
+            <h1>Подія</h1>
+
+            <section aria-label="Деталі події">
+                {(!initialized || (userId && (status === "idle" || status === "loading"))) && (
+                    <LoadingComponent title="Завантажуємо подію…" />
+                )}
+                {initialized && !userId && <Link to="/login">Увійти, щоб переглянути гру</Link>}
+                {userId && status === "failed" && (
+                    <ErrorComponent
+                        title="Не вдалося завантажити подію"
+                        error={error}
+                        onRetry={() => dispatch(getPastGamesThunk(userId))}
+                        showHomeLink
+                    />
+                )}
+                {userId && status === "succeeded" && (
+                    game ? (
+                        <>
+                            <h2>{game.sport}</h2>
+                            <p>{new Date(game.started_at).toLocaleString("uk-UA")}</p>
+                            <p>{game.location}</p>
+                        </>
+                    ) : <p>Гра недоступна</p>
+                )}
+            </section>
+        </ContainerComponent>
     );
 }

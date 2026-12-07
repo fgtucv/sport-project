@@ -38,28 +38,29 @@ export const MyEventItemComponent = ({ obj, deleteCard }) => {
         return <DraftCardComponent obj={obj} deleteCard={deleteCard} />;
     }
 
-    if (status === "idle" || status === "loading") return <li><LoadingComponent title="Завантажуємо гравців…" compact /></li>;
-    if (status === "failed") {
-        return (
-            <li>
-                <ErrorComponent
-                    title="Не вдалося завантажити гравців"
-                    error={error}
-                    onRetry={() => dispatch(getGamePlayersThunk(obj.id))}
-                    compact
-                />
-            </li>
-        );
+    const myTeam = players?.find((p) => p.user_id === myId)?.team;
+    const winningTeam = obj.winning_team;
+    let result;
+
+    if (!winningTeam) {
+        result = "draw";
+    } else if (status === "succeeded") {
+        result = myTeam === winningTeam ? "win" : "loss";
     }
 
-    const myTeam = players.find((p) => p.user_id === myId)?.team;
-    const winingTeam = obj.winning_team;
-
-    const result = !winingTeam
-        ? "draw"
-        : myTeam === winingTeam
-            ? "win"
-            : "loss"; // "win" | "loss" | "draw"
+    let playersFeedback;
+    if (status === "idle" || status === "loading") {
+        playersFeedback = <LoadingComponent title="Завантажуємо гравців…" compact />;
+    } else if (status === "failed") {
+        playersFeedback = (
+            <ErrorComponent
+                title="Не вдалося завантажити гравців"
+                error={error}
+                onRetry={() => dispatch(getGamePlayersThunk(obj.id))}
+                compact
+            />
+        );
+    }
 
     const teamA = {
         name: "Команда A",
@@ -101,6 +102,7 @@ export const MyEventItemComponent = ({ obj, deleteCard }) => {
                 participants={participants}
                 score={obj.score}
                 scoreCaption={scoreCaption}
+                playersFeedback={playersFeedback}
             />
 
             <GameCardActionsComponent

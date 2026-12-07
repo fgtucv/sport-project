@@ -14,7 +14,7 @@ export const GameCardHeaderComponent = ({ sportLabel, levelLabel, result }) => {
                 <span className={style.tag}>{sportLabel}</span>
                 {levelLabel && <span className={`${style.tag} ${style.tagLevel}`}>{levelLabel}</span>}
             </div>
-            <span className={`${style.badge} ${style[result]}`}>{RESULT_LABELS[result]}</span>
+            {result && <span className={`${style.badge} ${style[result]}`}>{RESULT_LABELS[result]}</span>}
         </div>
     );
 };

@@ -85,28 +85,30 @@ export default function HomePage() {
 
                 <div className={style.placeholder}>Вибір дня поки недоступний: функцію треба додати.</div>
 
-                {(status === 'idle' || status === 'loading') && <LoadingComponent title="Завантажуємо ігри…" />}
-                {status === 'failed' && (
-                    <ErrorComponent
-                        title="Не вдалося завантажити ігри"
-                        error={error}
-                        onRetry={() => dispatch(getUpcomingGamesThunk())}
-                    />
-                )}
-                {status === 'succeeded' && filteredGames.length === 0 && (
-                    <p className={style.status}>Ігор за цим фільтром поки немає.</p>
-                )}
+                <section className={style.listRegion} aria-label="Список ігор">
+                    {(status === 'idle' || status === 'loading') && <LoadingComponent title="Завантажуємо ігри…" />}
+                    {status === 'failed' && (
+                        <ErrorComponent
+                            title="Не вдалося завантажити ігри"
+                            error={error}
+                            onRetry={() => dispatch(getUpcomingGamesThunk())}
+                        />
+                    )}
+                    {status === 'succeeded' && filteredGames.length === 0 && (
+                        <p className={style.status}>Ігор за цим фільтром поки немає.</p>
+                    )}
 
-                {status === 'succeeded' && filteredGames.length > 0 && (
-                    <ul className={style.games}>
-                        {filteredGames.map((game) => (
-                            <GameItemComponent
-                                key={game.id}
-                                obj={game}
-                            />
-                        ))}
-                    </ul>
-                )}
+                    {status === 'succeeded' && filteredGames.length > 0 && (
+                        <ul className={style.games}>
+                            {filteredGames.map((game) => (
+                                <GameItemComponent
+                                    key={game.id}
+                                    obj={game}
+                                />
+                            ))}
+                        </ul>
+                    )}
+                </section>
             </ContainerComponent>
         </section>
     );

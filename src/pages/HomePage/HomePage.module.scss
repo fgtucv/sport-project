@@ -114,7 +114,6 @@
 }
 
 .status {
-    margin-top: 32px;
     color: $color-gray-700;
     font-size: 14px;
     line-height: 20px;
@@ -127,6 +126,9 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
     gap: 16px;
-    margin-top: 24px;
     align-items: stretch;
+}
+
+.listRegion {
+    margin-top: 24px;
 }
