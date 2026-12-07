@@ -2,7 +2,6 @@ import { LoadingComponent } from "../../components/LoadingComponent/LoadingCompo
 import { ErrorComponent } from "../../components/ErrorComponent/ErrorComponent.jsx";
 import { useEffect } from "react";
 
-import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 
 import { getPastGamesThunk } from "../../redux/slices/gamesSlice/gamesThunks.js";
@@ -23,24 +22,16 @@ import { TEXT_DATA } from "./MyEventPage.constants.js";
 import style from "./MyEventPage.module.scss";
 
 export default function MyEventPage() {
-    const navigate = useNavigate();
     const dispatch = useDispatch();
 
-    const session = useSelector((s) => s.auth.session);
-    const initialized = useSelector((s) => s.auth.initialized);
+    const userId = useSelector((state) => state.auth.session?.user?.id);
     const games = useSelector(selectPastGames);
     const status = useSelector(selectPastStatus);
     const error = useSelector(selectPastError);
 
     useEffect(() => {
-        if (!initialized) return;
-        if (!session) {
-            navigate('/login');
-            return;
-        }
-
-        dispatch(getPastGamesThunk(session.user.id))
-    }, [dispatch, initialized, navigate, session])
+        if (userId) dispatch(getPastGamesThunk(userId));
+    }, [dispatch, userId]);
 
     return (
         <section className={style.myEvent}>
@@ -48,16 +39,16 @@ export default function MyEventPage() {
                 <MainTitleComponent text={TEXT_DATA} />
                 <EventFilterComponent />
                 <section className={style.listRegion} aria-label="Список подій">
-                    {(!initialized || (session && (status === "idle" || status === "loading"))) && <LoadingComponent title="Завантажуємо ваші події…" />}
-                    {session && status === "failed" && (
+                    {(status === "idle" || status === "loading") && <LoadingComponent title="Завантажуємо ваші події…" />}
+                    {status === "failed" && (
                         <ErrorComponent
                             title="Не вдалося завантажити події"
                             error={error}
-                            onRetry={() => dispatch(getPastGamesThunk(session.user.id))}
+                            onRetry={() => dispatch(getPastGamesThunk(userId))}
                             showHomeLink
                         />
                     )}
-                    {session && status === "succeeded" && (
+                    {status === "succeeded" && (
                         games.length > 0 ? (
                             <ul className={style.myEventGames}>
                                 {games.map((obj) => <MyEventItemComponent key={obj.id} obj={obj} />)}

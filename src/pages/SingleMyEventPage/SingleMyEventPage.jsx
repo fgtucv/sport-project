@@ -17,7 +17,6 @@ export default function SingleMyEventPage() {
     const location = useLocation();
     const { eventId } = useParams();
     const userId = useSelector((state) => state.auth.session?.user?.id);
-    const initialized = useSelector((state) => state.auth.initialized);
     const games = useSelector(selectPastGames);
     const status = useSelector(selectPastStatus);
     const error = useSelector(selectPastError);
@@ -37,11 +36,10 @@ export default function SingleMyEventPage() {
             <h1>Подія</h1>
 
             <section aria-label="Деталі події">
-                {(!initialized || (userId && (status === "idle" || status === "loading"))) && (
+                {(status === "idle" || status === "loading") && (
                     <LoadingComponent title="Завантажуємо подію…" />
                 )}
-                {initialized && !userId && <Link to="/login">Увійти, щоб переглянути гру</Link>}
-                {userId && status === "failed" && (
+                {status === "failed" && (
                     <ErrorComponent
                         title="Не вдалося завантажити подію"
                         error={error}
@@ -49,7 +47,7 @@ export default function SingleMyEventPage() {
                         showHomeLink
                     />
                 )}
-                {userId && status === "succeeded" && (
+                {status === "succeeded" && (
                     game ? (
                         <>
                             <h2>{game.sport}</h2>

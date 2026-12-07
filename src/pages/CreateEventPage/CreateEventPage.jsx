@@ -1,9 +1,7 @@
 import { LoadingComponent } from "../../components/LoadingComponent/LoadingComponent.jsx";
 import { ErrorComponent } from "../../components/ErrorComponent/ErrorComponent.jsx";
-import { useEffect } from "react";
 
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate } from "react-router-dom";
 
 import { toast } from "sonner";
 
@@ -18,14 +16,9 @@ import ParticipantsSectionComponent from "./components/ParticipantsSectionCompon
 import styles from "./CreateEventPage.module.scss";
 
 export default function CreateEventPage() {
-  const navigate = useNavigate();
   const dispatch = useDispatch();
-  const { session, initialized } = useSelector((state) => state.auth);
+  const session = useSelector((state) => state.auth.session);
   const { status, error, playersError } = useSelector((state) => state.create);
-
-  useEffect(() => {
-    if (initialized && !session) navigate("/login");
-  }, [initialized, navigate, session]);
 
   const handleSubmit = async (event) => {
     event.preventDefault();

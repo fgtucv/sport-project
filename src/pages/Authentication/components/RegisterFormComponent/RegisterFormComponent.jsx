@@ -43,41 +43,6 @@ export const RegisterFormComponent = () => {
         })
     };
 
-    // const submitHandler = async (event) => {
-    //     event.preventDefault()
-
-    //     try {
-    //         const url = 'https://6aa2acebccb3db9689a6e211.mockapi.io/user';
-    //         const user = createData(formData);
-
-    //         let existing = [];
-
-    //         try {
-    //             const res = await axios.get(url);
-    //             existing = res.data;
-    //         } catch (err) {
-    //             if (err.response?.status !== 404) throw err;
-    //         }
-
-    //         const isEmailTaken = existing.some(
-    //             (u) => u.profile.email === user.profile.email
-    //         );
-
-    //         if (isEmailTaken) {
-    //             console.log('Вже є користувач з цією поштою');
-    //              navigation("/login")
-    //             return;
-    //         }
-
-    //         const { data: createdUser } = await axios.post(url, user);
-    //         context.authorization(createdUser);
-    //     } catch (error) {
-    //         console.error(`Помилка при запиті на сервер: ${error.message}`);
-    //     }
-
-
-    // };
-
     const singUp = async (event) => {
         event.preventDefault();
 
@@ -87,9 +52,8 @@ export const RegisterFormComponent = () => {
         } catch (e) {
             if (e.message === "User already registered") {
                 toast.error("Вже є користувач з такою поштою або логіном")
-                return
+                return;
             }
-            console.log(e.message);
         }
     };
 

@@ -2,7 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import './style/index.scss';
-import AppComponent from './components/AppComponent/AppComponent.jsx';
+import App from './App.js';
 import { Provider } from 'react-redux';
 import { store } from './redux/store.js';
 
@@ -11,7 +11,7 @@ root.render(
   <React.StrictMode>
     <BrowserRouter basename='/sport-project'>
       <Provider store={store}>
-        <AppComponent />
+        <App />
       </Provider>
     </BrowserRouter>
   </React.StrictMode>
