@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
 
-import { useInitiales } from "../../../../hooks/useInitiales.jsx"
-
 import style from "./PlayerComponent.module.scss";
 
 export const PlayerComponent = ({ player }) => {
@@ -9,10 +7,6 @@ export const PlayerComponent = ({ player }) => {
 
     const avatarUrl = player?.profiles?.avatar_url;
     const showInitiales = !avatarUrl || avatarError;
-    const initiales = useInitiales({
-        firstNmae: player?.profiles?.first_name,
-        lastname: player?.profiles?.last_name
-    });
 
     useEffect(() => {
         setAvatarError(false);
@@ -20,7 +14,16 @@ export const PlayerComponent = ({ player }) => {
 
     if (player === "loading") {
         return <li className={`${style.player} ${style.skeletonLoader}`}></li>;
+    };
+
+    const getInitiales = () => {
+        const firstInitial = player?.profiles?.first_name.trim().charAt(0);
+        const lastInitial = player?.profiles?.last_name ? player?.profiles?.last_name.trim().charAt(0) : "";
+
+        return `${firstInitial}${lastInitial}`.toUpperCase();
     }
+
+    const initiales = getInitiales();
 
     return (
         <li className={style.player}>
