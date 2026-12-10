@@ -6,11 +6,9 @@ import {
     GroupIconComponent,
     LanguageIconComponent,
     TelephoneIconComponent,
-    MenuIconComponent,
     AddIconComponent,
     CalendarIconComponent,
-    GameIconComponent,
-    StatisticIconComponent
+    GameIconComponent
 } from "../Icons/index.js";
 import { ContainerComponent } from "../ContainerComponent/ContainerComponent.jsx";
 import { LogoComponent } from "../LogoComponent/LogoComponent.jsx";
@@ -43,22 +41,6 @@ export const FooterComponent = () => {
                             className={({ isActive }) => isActive ? style.active : ''}
                         >
                             <AddIconComponent className={style.footerNavIcon} />
-                        </NavLink>
-                    </li>
-                    <li className={style.footerNavItem}>
-                        <NavLink
-                            to="/statistic"
-                            className={({ isActive }) => isActive ? style.active : ''}
-                        >
-                            <StatisticIconComponent className={style.footerNavIcon} />
-                        </NavLink>
-                    </li>
-                    <li className={style.footerNavItem}>
-                        <NavLink
-                            to="/menu"
-                            className={({ isActive }) => isActive ? style.active : ''}
-                        >
-                            <MenuIconComponent className={style.footerNavIcon} />
                         </NavLink>
                     </li>
                 </ul>

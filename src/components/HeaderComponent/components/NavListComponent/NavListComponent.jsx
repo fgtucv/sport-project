@@ -6,9 +6,9 @@ import style from "./NavListComponent.module.scss";
 
 const pages = [
     { id: "navlink_to_game_page", name: "Ігри", to: "/", Icon: Gamepad2, },
-    { id: "navlink_to_calendar_page", name: "Календарь", to: "/my-events", Icon: CalendarDays, },
+    { id: "navlink_to_calendar_page", name: "Мої ігри", to: "/my-events", Icon: CalendarDays, },
     { id: "navlink_to_creategame_page", name: "Створити гру", to: "/create-event", Icon: CirclePlus, },
-    { id: "navlink_to_statiscic_page", name: "Статистика", to: "/statistic", Icon: ChartPie, },
+    // { id: "navlink_to_statiscic_page", name: "Статистика", to: "/statistic", Icon: ChartPie, },
 ];
 
 export const NavListComponent = () => {
