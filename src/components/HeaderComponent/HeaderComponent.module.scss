@@ -11,9 +11,8 @@
     flex-direction: row;
     gap: 16px;
 
-    @media (min-width: 1200px) {
-        padding: 16px 32px;
-    }
+    flex-wrap: wrap;
+    padding-block: 16px;
 }
 
 .headerPageName {

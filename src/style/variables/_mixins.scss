@@ -1,5 +1,9 @@
 @use "./colors" as *;
 
+$tablet: 768px;
+$laptop: 1024px;
+$desktop: 1440px;
+
 $radius-sm: 8px;
 $radius-md: 12px;
 $radius-lg: 16px;

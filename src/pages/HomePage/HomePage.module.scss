@@ -4,11 +4,9 @@
 .main {
     background: $page-color;
 
-    &>div {
-        padding: 16px 16px 84px 16px;
-
-        @media (min-width: 1200px) {
-            padding: 40px 32px;
+    @media (width < $tablet) {
+        &>div {
+            padding-bottom: 84px;
         }
     }
 }

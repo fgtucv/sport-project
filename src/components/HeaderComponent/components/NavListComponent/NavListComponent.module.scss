@@ -4,10 +4,16 @@
 .headerNav {
     display: none;
 
-    @media (min-width: 1200px) {
+    @media (min-width: $tablet) {
         display: flex;
         flex-wrap: wrap;
         gap: 24px;
+    }
+
+    @media ($tablet <= width < $laptop) {
+        order: 1;
+        flex-basis: 100%;
+        justify-content: center;
     }
 }
 
