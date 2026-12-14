@@ -1,15 +1,6 @@
 import { NavLink } from 'react-router-dom';
 
-import {
-    BotIconComponent,
-    EmailIconComponent,
-    GroupIconComponent,
-    LanguageIconComponent,
-    TelephoneIconComponent,
-    AddIconComponent,
-    CalendarIconComponent,
-    GameIconComponent
-} from "../Icons/index.js";
+import { Users, Mail, Bot, Globe, Phone, CirclePlus, CalendarDays, Gamepad2 } from "lucide-react";
 import { ContainerComponent } from "../ContainerComponent/ContainerComponent.jsx";
 import { LogoComponent } from "../LogoComponent/LogoComponent.jsx";
 import style from "./FooterComponent.module.scss";
@@ -24,7 +15,7 @@ export const FooterComponent = () => {
                             to="/"
                             className={({ isActive }) => isActive ? style.active : ''}
                         >
-                            <GameIconComponent className={style.footerNavIcon} />
+                            <Gamepad2 className={style.footerNavIcon} />
                         </NavLink>
                     </li>
                     <li className={style.footerNavItem}>
@@ -32,7 +23,7 @@ export const FooterComponent = () => {
                             to="/my-events"
                             className={({ isActive }) => isActive ? style.active : ''}
                         >
-                            <CalendarIconComponent className={style.footerNavIcon} />
+                            <CalendarDays className={style.footerNavIcon} />
                         </NavLink>
                     </li>
                     <li className={style.footerNavItem}>
@@ -40,7 +31,7 @@ export const FooterComponent = () => {
                             to="/create-event"
                             className={({ isActive }) => isActive ? style.active : ''}
                         >
-                            <AddIconComponent className={style.footerNavIcon} />
+                            <CirclePlus className={style.footerNavIcon} />
                         </NavLink>
                     </li>
                 </ul>
@@ -61,13 +52,13 @@ export const FooterComponent = () => {
                             <h2 className={style.footerInfoTitle}>КОНТАКТИ</h2>
                             <ul className={style.footerContactList}>
                                 <li className={style.footerContactItem}>
-                                    <TelephoneIconComponent className={style.footerContactIcon} />
+                                    <Phone className={style.footerContactIcon} />
                                     <a href="tel:+34000000000" className={style.footerContactSpan}>
                                         +34 000 000 000
                                     </a>
                                 </li>
                                 <li className={style.footerContactItem}>
-                                    <EmailIconComponent className={style.footerContactIcon} />
+                                    <Mail className={style.footerContactIcon} />
                                     <a href="mailto:support@padelpulse.com" className={style.footerContactSpan}>
                                         support@padelpulse.com
                                     </a>
@@ -79,13 +70,13 @@ export const FooterComponent = () => {
                             <h2 className={style.footerInfoTitle}>СОЦМЕРЕЖІ</h2>
                             <ul className={style.footerContactList}>
                                 <li className={style.footerContactItem}>
-                                    <BotIconComponent className={style.footerContactIcon} />
+                                    <Users className={style.footerContactIcon} />
                                     <a href="https://t.me" target="_blank" rel="noreferrer" className={style.footerContactSpan}>
                                         Telegram Group
                                     </a>
                                 </li>
                                 <li className={style.footerContactItem}>
-                                    <GroupIconComponent className={style.footerContactIcon} />
+                                    <Bot className={style.footerContactIcon} />
                                     <a href="https://t.me" target="_blank" rel="noreferrer" className={style.footerContactSpan}>
                                         Telegram Bot
                                     </a>
@@ -114,7 +105,7 @@ export const FooterComponent = () => {
                 <div className={style.footerBottomDiv}>
                     <h4 className={style.footerSecurityText}>© 2023 PadelPulse. Всі права захищені.</h4>
                     <span className={style.footerLanguage}>
-                        <LanguageIconComponent className={style.footerLanguageIcon} />
+                        <Globe className={style.footerLanguageIcon} />
                         Українська
                     </span>
                 </div>

@@ -1,13 +1,1 @@
-export { CheckmarkIconComponent } from "./CheckmarkIconComponent/CheckmarkIconComponent.jsx";
-export { DraftIconComponent } from "./DraftIconComponent/DraftIconComponent.jsx";
 export { LogoIconComponent } from "./LogoIconComponent/LogoIconComponent.jsx";
-export { LanguageIconComponent } from "./LanguageIconComponent/LanguageIconComponent.jsx";
-export { BotIconComponent } from "./BotIconComponent/BotIconComponent.jsx";
-export { GroupIconComponent } from "./GroupIconComponent/GroupIconComponent.jsx";
-export { TelephoneIconComponent } from "./TelephoneIconComponent/TelephoneIconComponent.jsx";
-export { EmailIconComponent } from "./EmailIconComponent/EmailIconComponent.jsx";
-export { AddIconComponent } from "./AddIconComponent/AddIconComponent.jsx";
-export { CalendarIconComponent } from "./CalendarIconComponent/CalendarIconComponent.jsx";
-export { GameIconComponent } from "./GameIconComponent/GameIconComponent.jsx";
-export { FireIconComponent } from "./FireIconComponent/FireIconComponent.jsx";
-export { PaginationIconComponent } from "./PaginationIconComponent/PaginationIconComponent.jsx";

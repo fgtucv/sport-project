@@ -1,4 +1,4 @@
-import { FireIconComponent } from "../../../../../../components/Icons/index.js";
+import { Flame } from "lucide-react";
 
 import style from "./StatListComponent.module.scss"
 
@@ -16,7 +16,7 @@ export const StatListComponent = ({data}) => {
             <li className={style.metricCard}>
                 <span className={style.metricLabel}>Стрік</span>
                 <strong className={`${style.metricValue} ${style.metricValueStreak}`}>
-                    {data.winStreak} <FireIconComponent className={style.fireIcon} />
+                    {data.winStreak} <Flame className={style.fireIcon} />
                 </strong>
             </li>
             <li className={style.metricCard}>

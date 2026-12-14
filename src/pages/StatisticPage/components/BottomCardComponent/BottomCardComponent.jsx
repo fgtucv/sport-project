@@ -1,6 +1,5 @@
 import { Component } from "react";
-import { MdOutlineTimer } from "react-icons/md";
-import { CgTrophy } from "react-icons/cg";
+import { Timer, Trophy } from "lucide-react";
 import { StatHeaderComponent } from "../StatHeaderComponent/StatHeaderComponent.jsx";
 import { BottomCardItemComponent } from "./components/BottomCardItemComponent/BottomCardItemComponent.jsx";
 
@@ -15,7 +14,7 @@ export class BottomCardComponent extends Component {
             const dataArray = [data.fastestMatch, data.longestMatch]
             return (
                 <article className={cardStyle.card}>
-                    <StatHeaderComponent titel={"Час на корті"} Icon={MdOutlineTimer} />
+                    <StatHeaderComponent titel={"Час на корті"} Icon={Timer} />
 
                     <ul className={style.matchList}>
                         {
@@ -34,7 +33,7 @@ export class BottomCardComponent extends Component {
         } else if (type === "tournament") {
             return (
                 <article className={cardStyle.card}>
-                    <StatHeaderComponent titel={"Турніри"} Icon={CgTrophy} />
+                    <StatHeaderComponent titel={"Турніри"} Icon={Trophy} />
 
                     <ul className={style.tournamentList}>
                         {

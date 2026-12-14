@@ -15,10 +15,10 @@
     border-radius: $radius-sm;
 
     &>svg {
-        width: 8px;
-        height: 12px;
+        width: 18px;
+        height: 18px;
         flex-shrink: 0;
-        fill: $title-color;
+        color: $title-color;
     }
 }
 

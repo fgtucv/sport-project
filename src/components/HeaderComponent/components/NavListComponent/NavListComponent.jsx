@@ -1,6 +1,6 @@
 import { NavLink } from "react-router-dom";
 
-import { Gamepad2, CalendarDays, CirclePlus, ChartPie } from "lucide-react";
+import { Gamepad2, CalendarDays, CirclePlus } from "lucide-react";
 
 import style from "./NavListComponent.module.scss";
 

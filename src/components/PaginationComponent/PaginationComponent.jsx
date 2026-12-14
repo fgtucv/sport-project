@@ -1,4 +1,4 @@
-import { PaginationIconComponent } from "../Icons/index.js";
+import { ChevronRight } from "lucide-react";
 import style from "./PaginationComponent.module.scss";
 
 export const PaginationComponent = ({ paginate, paginateData = [], currentPage }) => {
@@ -15,7 +15,7 @@ export const PaginationComponent = ({ paginate, paginateData = [], currentPage }
                     }
                 }}
             >
-                <PaginationIconComponent />
+                <ChevronRight />
             </button>
             <ul className={style.paginationList}>
                 {Array.from({ length: pageNumbers }, (_, i) => {
@@ -43,7 +43,7 @@ export const PaginationComponent = ({ paginate, paginateData = [], currentPage }
                     }
                 }}
             >
-                <PaginationIconComponent />
+                <ChevronRight />
             </button>
         </div>
     );

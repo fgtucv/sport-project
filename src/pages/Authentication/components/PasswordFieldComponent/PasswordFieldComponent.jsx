@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { IoEye, IoEyeOff } from 'react-icons/io5';
+import { Eye, EyeOff } from "lucide-react";
 import style from './PasswordFieldComponent.module.scss';
 
 export const PasswordFieldComponent = ({ label, id, forgotHref, ...inputProps }) => {
@@ -27,7 +27,7 @@ export const PasswordFieldComponent = ({ label, id, forgotHref, ...inputProps })
           aria-label={visible ? 'Сховати пароль' : 'Показати пароль'}
           onClick={() => setVisible((v) => !v)}
         >
-          {visible ? <IoEye /> : <IoEyeOff />}
+          {visible ? <Eye size="1em" /> : <EyeOff size="1em" />}
         </button>
       </div>
     </div>

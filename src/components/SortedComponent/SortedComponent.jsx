@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { IoIosArrowDown } from "react-icons/io";
-import { CheckmarkIconComponent } from "../Icons/index.js";
+import { ChevronDown, Check } from "lucide-react";
 import style from "./SortedComponent.module.scss";
 
 const sortedCategories = [
@@ -36,13 +35,13 @@ export const SortedComponent = ({ sortedGames }) => {
         <div className={style.sorted}>
             <button className={style.sortedSelectedButton} type="button" onClick={() => setIsHidden(!isHidden)}>
                 {sortedCategories.find(category => category.id === activeCategory).label}
-                <IoIosArrowDown size={18} color="#000000" className={style.sortedelectedButtonIcon} />
+                <ChevronDown size={18} color="#000000" className={style.sortedelectedButtonIcon} />
             </button>
             <ul className={`${style.sortedList} ${isHidden ? style.isHidden : ''}`}>
                 {/* <li className={style.sortedItem + ' ' + style.activeSorted}>
                     <button className={style.sortedButton} type="button">
                         Спочатку найближчі
-                        <CheckmarkIconComponent className={style.sortedButtonIcon} />
+                        <Check className={style.sortedButtonIcon} />
                     </button>
 
                 </li>
@@ -53,7 +52,7 @@ export const SortedComponent = ({ sortedGames }) => {
                         <li key={`sorted-category-${category.id}`} className={`${style.sortedItem} ${activeCategory === category.id ? style.activeSorted : ''}`} onClick={() => handleCategoryClick(category.id)}>
                             <button className={style.sortedButton} type="button">
                                 {category.label}
-                                <CheckmarkIconComponent className={style.sortedButtonIcon} />
+                                <Check className={style.sortedButtonIcon} />
                             </button>
                         </li>
                     ))

@@ -1,7 +1,7 @@
 import { Component } from "react";
 import { StatHeaderComponent } from "../StatHeaderComponent/StatHeaderComponent.jsx";
 import { StatListComponent } from "./components/StatListComponent/StatListComponent.jsx";
-import { IoMdStats } from "react-icons/io";
+import { ChartColumn } from "lucide-react";
 import { PieMatchesChartComponent } from "./components/PieMatchesChartComponent/PieMatchesChartComponent.jsx";
 
 import style from "./GeneralStatCardComponent.module.scss";
@@ -12,7 +12,7 @@ export class GeneralStatCardComponent extends Component {
         const { data } = this.props;
         return (
             <article className={cardstyle.card}>
-                <StatHeaderComponent titel={"Заголовок"} Icon={IoMdStats}/>
+                <StatHeaderComponent titel={"Заголовок"} Icon={ChartColumn}/>
 
                 <PieMatchesChartComponent data={data}/>
 

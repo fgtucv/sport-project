@@ -1,5 +1,4 @@
 import { useSelector } from 'react-redux';
-// import { BiTennisBall, BiCalendar, BiPlusCircle, BiStats } from "react-icons/bi";
 
 import { ContainerComponent } from "../ContainerComponent/ContainerComponent.jsx";
 import { LogoComponent } from "../LogoComponent/LogoComponent.jsx";

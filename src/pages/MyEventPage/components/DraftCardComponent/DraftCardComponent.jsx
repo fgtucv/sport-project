@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 
-import { DraftIconComponent } from "../../../../components/Icons/index.js";
+import { FilePenLine } from "lucide-react";
 
 import style from "./DraftCardComponent.module.scss";
 
@@ -19,7 +19,7 @@ export const DraftCardComponent = ({ obj, deleteCard }) => {
             <Link to={`/my-events/${obj.id}`} state={{ from: location }} className={style.draft} id={obj.id}>
                 <h2 className={style.title}>{formatedTitel(obj.typeOfGame, obj.sportType)}</h2>
                 <div className={style.body}>
-                    <DraftIconComponent className={style.icon} />
+                    <FilePenLine className={style.icon} />
                     <span className={style.text}>Редагувати чернетку</span>
                 </div>
                 <button onClick={deleteCard} type="button" className={style.deleteButton}>
