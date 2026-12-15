@@ -12,7 +12,6 @@ export async function getUpcomingGamesService() {
 };
 
 export async function getPastGamesService(playerId) {
-    console.log(playerId)
     const { data: rows, error: playersError } = await supabase
         .from("game_players")
         .select("game_id")

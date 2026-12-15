@@ -31,7 +31,6 @@ export default function MyEventPage() {
     const error = useSelector(selectPastError);
 
     useEffect(() => {
-        console.log(userId)
         if (userId) dispatch(getPastGamesThunk(userId));
     }, [dispatch, userId]);
 
