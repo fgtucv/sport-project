@@ -6,6 +6,7 @@ export const getUpcomingGamesThunk = createAsyncThunk("games/getGamesThunk", () 
     return getUpcomingGamesService();
 });
 
-export const getPastGamesThunk = createAsyncThunk("games/getPastGamesThunk", () => {
-    return getPastGamesService();
+export const getPastGamesThunk = createAsyncThunk("games/getPastGamesThunk", (playerId) => {
+    console.log(playerId)
+    return getPastGamesService(playerId);
 });

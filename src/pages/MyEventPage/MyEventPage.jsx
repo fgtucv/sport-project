@@ -10,6 +10,7 @@ import {
     selectPastStatus,
     selectPastError
 } from "../../redux/games/selectors.js";
+import { selectUserId } from "../../redux/auth/selectors.js"
 
 import { ContainerComponent } from "../../components/ContainerComponent/ContainerComponent.jsx";
 import { MainTitleComponent } from "../../components/MainTitleComponent/MainTitleComponent.jsx";
@@ -24,12 +25,13 @@ import style from "./MyEventPage.module.scss";
 export default function MyEventPage() {
     const dispatch = useDispatch();
 
-    const userId = useSelector((state) => state.auth.session?.user?.id);
+    const userId = useSelector(selectUserId);
     const games = useSelector(selectPastGames);
     const status = useSelector(selectPastStatus);
     const error = useSelector(selectPastError);
 
     useEffect(() => {
+        console.log(userId)
         if (userId) dispatch(getPastGamesThunk(userId));
     }, [dispatch, userId]);
 

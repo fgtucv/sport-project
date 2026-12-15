@@ -11,10 +11,22 @@ export async function getUpcomingGamesService() {
     return data;
 };
 
-export async function getPastGamesService() {
+export async function getPastGamesService(playerId) {
+    console.log(playerId)
+    const { data: rows, error: playersError } = await supabase
+        .from("game_players")
+        .select("game_id")
+        .eq("user_id", playerId);
+
+    if (playersError) throw new Error(playersError.message || "Помилка");
+    if (!rows.length) return [];
+
+    const gameIds = rows.map(({ game_id }) => game_id);
+
     const { data, error } = await supabase
         .from("games_with_counts")
         .select("*")
+        .in("id", gameIds)
         .lt("started_at", new Date().toISOString());
 
     if (error) throw new Error(error.message || "Помилка");
