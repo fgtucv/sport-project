@@ -1,0 +1,55 @@
+@use "../../../../style/variables/colors" as *;
+
+.navigation {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: min(100%, 272px);
+    margin-bottom: 20px;
+    padding: 4px;
+    border-radius: 14px;
+    background: $hover-surface-color;
+
+    a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 40px;
+        border-radius: 10px;
+        color: $description-color;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+
+        &:hover {
+            color: $accent-color;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $accent-color;
+        }
+
+        &[aria-current="page"] {
+            background: $surface-color;
+            color: $title-color;
+            box-shadow: 0 1px 4px rgba($shadow-color, 0.1);
+
+            .count {
+                background: $accent-color;
+                color: $surface-color;
+            }
+        }
+    }
+}
+
+.count {
+    min-width: 20px;
+    padding: 0 6px;
+    border-radius: 12px;
+    background: $accent-surface-color;
+    color: $accent-color;
+    font-size: 12px;
+    line-height: 20px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}

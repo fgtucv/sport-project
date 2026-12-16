@@ -1,13 +1,11 @@
-@use "../../style/variables/colors" as *;
-@use "../../style/variables/mixins" as *;
+@use "../../../../style/variables/colors" as *;
+@use "../../../../style/variables/mixins" as *;
 
 .main {
     background: $page-color;
 
     @media (width < $tablet) {
-        &>div {
-            padding-bottom: 84px;
-        }
+        padding-bottom: 68px;
     }
 }
 

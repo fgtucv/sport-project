@@ -1,3 +1,4 @@
+import { selectUserId } from "../auth/selectors.js";
 import { createSelector } from "@reduxjs/toolkit";
 
 // upcoming
@@ -7,7 +8,8 @@ export const selectUpcomingStatus = state => state.games.upcoming.status;
 export const selectUpcomingError = state => state.games.upcoming.error;
 // past
 export const selectPastGames = state => state.games.past.games;
-export const selectPastStatus = state => state.games.past.status;
+export const selectPastStatus = state =>
+    state.games.past.userId === selectUserId(state) ? state.games.past.status : "idle";
 export const selectPastError = state => state.games.past.error;
 
 export const selectUpcomingVisibleGames = createSelector(
