@@ -281,8 +281,8 @@ export const DAYS_DATA = [
 ];
 
 export const TEXT_DATA = {
-    title: "Доступні ігри",
-    subtitle: "Знайдіть гру для себе щоб пограти"
+    title: "Ігри",
+    subtitle: null
 }
 
 const WEEKDAYS_UA = ["НД", "ПН", "ВТ", "СР", "ЧТ", "ПТ", "СБ"];

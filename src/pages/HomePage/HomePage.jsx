@@ -1,20 +1,15 @@
-import { LoadingComponent } from "../../components/LoadingComponent/LoadingComponent.jsx";
-import { ErrorComponent } from "../../components/ErrorComponent/ErrorComponent.jsx";
-import { useEffect, useState, useMemo } from "react";
+import { useState, useMemo } from "react";
+import { useSelector } from "react-redux";
 
-import { useDispatch, useSelector } from "react-redux";
-
-import { getUpcomingGamesThunk } from "../../redux/games/operations.js";
 import {
     selectUpcomingGames,
     selectUpcomingStatus,
-    selectUpcomingError
 } from "../../redux/games/selectors.js";
 
+import { GamesSection } from "./components/GamesSection/GamesSection.jsx";
 import { ContainerComponent } from "../../components/ContainerComponent/ContainerComponent.jsx";
 import { MainTitleComponent } from "../../components/MainTitleComponent/MainTitleComponent.jsx";
 import { DateItemComponent } from "./components/DateItemComponent/DateItemComponent.jsx";
-import { GameItemComponent } from "./components/GameItemComponent/GameItemComponent.jsx";
 
 import { TEXT_DATA, SPORT_FILTERS, getUpcomingDays } from "./HomePage.constants.js";
 
@@ -30,17 +25,13 @@ const gamesWord = (n) => {
 };
 
 export default function HomePage() {
-    const dispatch = useDispatch();
 
     const [category, setCategory] = useState("all");
 
     const games = useSelector(selectUpcomingGames);
     const status = useSelector(selectUpcomingStatus);
-    const error = useSelector(selectUpcomingError);
 
     const days = useMemo(() => getUpcomingDays(14), []);
-
-    useEffect(() => { dispatch(getUpcomingGamesThunk()) }, [dispatch]);
 
     const filteredGames = useMemo(() => {
         if (category === "all") return games;
@@ -53,7 +44,10 @@ export default function HomePage() {
     return (
         <section className={style.main}>
             <ContainerComponent>
-                <MainTitleComponent text={TEXT_DATA} />
+                <div>
+                    <MainTitleComponent text={TEXT_DATA} />
+                </div>
+
 
                 <div className={style.filter}>
                     <div className={style.filterButtons} role="group" aria-label="Вид спорту">
@@ -85,30 +79,7 @@ export default function HomePage() {
 
                 <div className={style.placeholder}>Вибір дня поки недоступний: функцію треба додати.</div>
 
-                <section className={style.listRegion} aria-label="Список ігор">
-                    {(status === 'idle' || status === 'loading') && <LoadingComponent title="Завантажуємо ігри…" />}
-                    {status === 'failed' && (
-                        <ErrorComponent
-                            title="Не вдалося завантажити ігри"
-                            error={error}
-                            onRetry={() => dispatch(getUpcomingGamesThunk())}
-                        />
-                    )}
-                    {status === 'succeeded' && filteredGames.length === 0 && (
-                        <p className={style.status}>Ігор за цим фільтром поки немає.</p>
-                    )}
-
-                    {status === 'succeeded' && filteredGames.length > 0 && (
-                        <ul className={style.games}>
-                            {filteredGames.map((game) => (
-                                <GameItemComponent
-                                    key={game.id}
-                                    obj={game}
-                                />
-                            ))}
-                        </ul>
-                    )}
-                </section>
+                <GamesSection/>
             </ContainerComponent>
         </section>
     );

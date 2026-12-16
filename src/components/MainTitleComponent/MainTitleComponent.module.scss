@@ -1,14 +1,6 @@
 @use "../../style/variables/colors" as *;
 @use "../../style/variables/mixins" as *;
 
-.div {
-    display: none;
-
-    @media (min-width: 1200px) {
-        display: block;
-        width: 100%;
-    }
-}
 
 .title {
     @include typography(36px, 900, 40px, -0.9px);
