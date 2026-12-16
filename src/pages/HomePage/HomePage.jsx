@@ -1,11 +1,12 @@
-import { useState, useMemo } from "react";
+import { useMemo } from "react";
 import { useSelector } from "react-redux";
 
 import {
-    selectUpcomingGames,
+    selectUpcomingVisibleGames,
     selectUpcomingStatus,
 } from "../../redux/games/selectors.js";
 
+import { SportFiltersButtons } from "./components/SportFiltersButtons/SportFiltersButtons.jsx";
 import { GamesSection } from "./components/GamesSection/GamesSection.jsx";
 import { ContainerComponent } from "../../components/ContainerComponent/ContainerComponent.jsx";
 import { MainTitleComponent } from "../../components/MainTitleComponent/MainTitleComponent.jsx";
@@ -25,21 +26,10 @@ const gamesWord = (n) => {
 };
 
 export default function HomePage() {
-
-    const [category, setCategory] = useState("all");
-
-    const games = useSelector(selectUpcomingGames);
+    const filteredGames = useSelector(selectUpcomingVisibleGames);
     const status = useSelector(selectUpcomingStatus);
 
     const days = useMemo(() => getUpcomingDays(14), []);
-
-    const filteredGames = useMemo(() => {
-        if (category === "all") return games;
-
-        return games.filter(
-            (game) => String(game.sport ?? game.sportType ?? "").toLowerCase() === category
-        );
-    }, [category, games]);
 
     return (
         <section className={style.main}>
@@ -50,19 +40,7 @@ export default function HomePage() {
 
 
                 <div className={style.filter}>
-                    <div className={style.filterButtons} role="group" aria-label="Вид спорту">
-                        {SPORT_FILTERS.map((item) => (
-                            <button
-                                key={item.value}
-                                type="button"
-                                className={`${style.filterBtn} ${category === item.value ? style.filterBtnActive : ""}`}
-                                aria-pressed={category === item.value}
-                                onClick={() => setCategory(item.value)}
-                            >
-                                {item.label}
-                            </button>
-                        ))}
-                    </div>
+                    <SportFiltersButtons filtersTypes={SPORT_FILTERS} />
 
                     {status === 'succeeded' && (
                         <span className={style.filterCount}>

@@ -5,11 +5,13 @@ import { getUpcomingGamesThunk, getPastGamesThunk } from "./operations.js";
 const initialState = {
     upcoming: {
         games: [],
+        filters: { sport: 'all' },
         status: "idle", // 'idle' | 'loading' | 'succeeded' | 'failed'
         error: null,
     },
     past: {
         games: [],
+        filter: null,
         status: "idle", // 'idle' | 'loading' | 'succeeded' | 'failed'
         error: null,
     },
@@ -18,6 +20,13 @@ const initialState = {
 const gamesSlice = createSlice({
     name: "games",
     initialState,
+    reducers: {
+        setFilterAction: (state, { payload }) => {
+            const { filter, value } = payload
+
+            state.upcoming.filters[filter] = value
+        }
+    },
     extraReducers: (builder) => {
         builder
             .addCase(getUpcomingGamesThunk.pending, ({ upcoming }) => {
@@ -51,3 +60,4 @@ const gamesSlice = createSlice({
 });
 
 export const gamesReducers = gamesSlice.reducer;
+export const { setFilterAction } = gamesSlice.actions;

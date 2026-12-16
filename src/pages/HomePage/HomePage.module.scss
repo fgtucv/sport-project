@@ -21,41 +21,6 @@
     margin-top: 16px;
 }
 
-.filterButtons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.filterBtn {
-    padding: 6px 16px;
-    border: none;
-    border-radius: 999px;
-    background: $subtle-surface-color;
-    color: $title-color;
-    @include small-text(500);
-    cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease;
-
-    &:hover {
-        background: $hover-surface-color;
-    }
-
-    &:focus-visible {
-        outline: 2px solid $accent-color;
-        outline-offset: 2px;
-    }
-}
-
-.filterBtnActive {
-    background: $title-color;
-    color: $surface-color;
-
-    &:hover {
-        background: $title-color;
-    }
-}
-
 .filterCount {
     color: $muted-color;
     @include typography(13px, null, 20px);

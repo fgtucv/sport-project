@@ -2,7 +2,11 @@ import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 import { getUpcomingGamesThunk } from "../../../../redux/games/operations.js";
-import { selectUpcomingStatus, selectUpcomingError, selectUpcomingGames } from "../../../../redux/games/selectors.js";
+import {
+    selectUpcomingStatus,
+    selectUpcomingError,
+    selectUpcomingVisibleGames
+} from "../../../../redux/games/selectors.js";
 
 import { LoadingComponent } from "../../../../components/LoadingComponent/LoadingComponent.jsx";
 import { ErrorComponent } from "../../../../components/ErrorComponent/ErrorComponent.jsx";
@@ -13,14 +17,11 @@ import style from "./GamesSection.module.scss";
 export const GamesSection = () => {
     const dispatch = useDispatch();
 
-    const games = useSelector(selectUpcomingGames);
+    const games = useSelector(selectUpcomingVisibleGames);
     const status = useSelector(selectUpcomingStatus);
     const error = useSelector(selectUpcomingError);
 
     useEffect(() => { dispatch(getUpcomingGamesThunk()) }, [dispatch]);
-
-    console.log(status)
-
 
     return (
         <section className={style.listRegion} aria-label="Список ігор">
