@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-import { getUpcomingGamesThunk, getPastGamesThunk } from "./operations.js";
+import { getUpcomingGamesThunk, getPastGamesThunk, getPlannedGamesThunk } from "./operations.js";
 
 const initialState = {
     upcoming: {
@@ -17,6 +17,13 @@ const initialState = {
         status: "idle", // 'idle' | 'loading' | 'succeeded' | 'failed'
         error: null,
     },
+    planned: {
+        userId: null,
+        requestId: null,
+        games: [],
+        status: "idle", // 'idle' | 'loading' | 'succeeded' | 'failed'
+        error: null,
+    }
 };
 
 const gamesSlice = createSlice({
@@ -62,6 +69,25 @@ const gamesSlice = createSlice({
                 if (past.requestId !== meta.requestId) return
                 past.error = error.message || "Не вдалося завантажити ігри"
                 past.status = 'failed'
+            })
+
+            .addCase(getPlannedGamesThunk.pending, ({ planned }, { meta }) => {
+                if (planned.userId !== meta.arg) planned.games = []
+                planned.userId = meta.arg
+                planned.requestId = meta.requestId
+                planned.status = 'loading'
+                planned.error = null
+            })
+            .addCase(getPlannedGamesThunk.fulfilled, ({ planned }, { payload, meta }) => {
+                if (planned.requestId !== meta.requestId) return
+                planned.games = payload
+                planned.error = null
+                planned.status = 'succeeded'
+            })
+            .addCase(getPlannedGamesThunk.rejected, ({ planned }, { error, meta }) => {
+                if (planned.requestId !== meta.requestId) return
+                planned.error = error.message || "Не вдалося завантажити ігри"
+                planned.status = 'failed'
             })
     },
 });

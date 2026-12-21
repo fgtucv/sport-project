@@ -11,6 +11,11 @@ export const selectPastGames = state => state.games.past.games;
 export const selectPastStatus = state =>
     state.games.past.userId === selectUserId(state) ? state.games.past.status : "idle";
 export const selectPastError = state => state.games.past.error;
+// planned
+export const selectPlannedGames = state => state.games.planned.games;
+export const selectPlannedStatus = state =>
+    state.games.planned.userId === selectUserId(state) ? state.games.planned.status : "idle";
+export const selectPlannedError = state => state.games.planned.error;
 
 export const selectUpcomingVisibleGames = createSelector(
     [selectUpcomingGames, selectUpcomingFilters],

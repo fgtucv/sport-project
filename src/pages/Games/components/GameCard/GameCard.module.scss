@@ -1,0 +1,22 @@
+@use "../../../../style/variables/colors" as *;
+
+.card {
+    display: grid;
+    grid-template-columns: 106px minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 16px;
+    min-height: 76px;
+    padding: 12px 18px 12px 24px;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    background: $surface-color;
+    color: $title-color;
+}
+
+@media (max-width: 640px) {
+    .card {
+        grid-template-columns: 104px minmax(0, 1fr);
+        padding: 14px;
+        gap: 12px;
+    }
+}

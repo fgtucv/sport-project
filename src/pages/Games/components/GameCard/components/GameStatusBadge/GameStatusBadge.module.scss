@@ -1,0 +1,12 @@
+.ready, .waiting {
+    justify-self: start;
+    min-width: 104px;
+    text-align: center;
+    border-radius: 20px;
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.ready { background: #d1fae5; color: #047857; }
+.waiting { background: #fef9c3; color: #92400e; }

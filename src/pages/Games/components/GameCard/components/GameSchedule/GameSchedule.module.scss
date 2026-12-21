@@ -1,0 +1,15 @@
+@use "../../../../../../style/variables/colors" as *;
+
+.date {
+    display: grid;
+    gap: 5px;
+    overflow-wrap: anywhere;
+    border-right: 1px solid #e2e8f0;
+    font-size: 11px;
+    color: #526785;
+    time {
+        font-size: 21px;
+        font-weight: 700;
+        color: $title-color;
+    }
+}

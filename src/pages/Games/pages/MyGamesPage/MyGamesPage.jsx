@@ -1,55 +1,43 @@
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { selectUserId } from "../../../../redux/auth/selectors.js";
+import { getPlannedGamesThunk } from "../../../../redux/games/operations.js";
+import {
+    selectPlannedGames,
+    selectPlannedStatus,
+    selectPlannedError,
+} from "../../../../redux/games/selectors.js";
 import { LoadingComponent } from "../../../../components/LoadingComponent/LoadingComponent.jsx";
 import { ErrorComponent } from "../../../../components/ErrorComponent/ErrorComponent.jsx";
-
-import { useDispatch, useSelector } from "react-redux";
-
-import { getPastGamesThunk } from "../../../../redux/games/operations.js";
-import {
-    selectPastGames,
-    selectPastStatus,
-    selectPastError
-} from "../../../../redux/games/selectors.js";
-import { selectUserId } from "../../../../redux/auth/selectors.js"
-
-import { MainTitleComponent } from "../../../../components/MainTitleComponent/MainTitleComponent.jsx";
-import { NoDataComponent } from "../../../../components/NoDataComponent/NoDataComponent.jsx";
-import { EventFilterComponent } from "../../components/EventFilterComponent/EventFilterComponent.jsx";
-import { MyEventItemComponent } from "../../components/MyEventItemComponent/MyEventItemComponent.jsx";
-
-import { TEXT_DATA } from "./MyGamesPage.constants.js";
-
+import { GamesNavigation } from "../../components/GamesNavigation/GamesNavigation.jsx";
+import { MyEventNavigation } from "./components/MyEventNavigation/MyEventNavigation.jsx";
+import { GamesPerDaysList } from "./components/GamesPerDaysList/GamesPerDaysList.jsx";
 import style from "./MyGamesPage.module.scss";
 
 export default function MyGamesPage() {
-    const dispatch = useDispatch();
-
     const userId = useSelector(selectUserId);
-    const games = useSelector(selectPastGames);
-    const status = useSelector(selectPastStatus);
-    const error = useSelector(selectPastError);
+    const dispatch = useDispatch();
+    const games = useSelector(selectPlannedGames);
+    const status = useSelector(selectPlannedStatus);
+    const error = useSelector(selectPlannedError);
+    const count = status === "succeeded" ? games.length : undefined;
+
+    useEffect(() => {
+        if (userId) dispatch(getPlannedGamesThunk(userId));
+    }, [dispatch, userId]);
 
     return (
-        <section className={style.myEvent}>
-            <MainTitleComponent text={TEXT_DATA} />
-            <EventFilterComponent />
-            <section className={style.listRegion} aria-label="Список подій">
-                {(status === "idle" || status === "loading") && <LoadingComponent title="Завантажуємо ваші події…" />}
-                {status === "failed" && (
-                    <ErrorComponent
-                        title="Не вдалося завантажити події"
-                        error={error}
-                        onRetry={() => dispatch(getPastGamesThunk(userId))}
-                        showHomeLink
-                    />
-                )}
-                {status === "succeeded" && (
-                    games.length > 0 ? (
-                        <ul className={style.myEventGames}>
-                            {games.map((obj) => <MyEventItemComponent key={obj.id} obj={obj} />)}
-                        </ul>
-                    ) : <NoDataComponent />
-                )}
-            </section>
+        <section className={style.page}>
+            <GamesNavigation count={count} />
+            <MyEventNavigation count={count} />
+            {(status === "idle" || status === "loading") && <LoadingComponent title="Завантажуємо ваші ігри…" />}
+            {status === "failed" && (
+                <ErrorComponent title="Не вдалося завантажити ігри" error={error}
+                    onRetry={() => dispatch(getPlannedGamesThunk(userId))}
+                />
+            )}
+            {count === 0 && <p>Поки що немає запланованих ігор.</p>}
+            {count > 0 && <GamesPerDaysList games={games} />}
         </section>
     );
-};
+}

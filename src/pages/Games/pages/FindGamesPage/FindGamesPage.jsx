@@ -1,3 +1,4 @@
+import { GamesNavigation } from "../../components/GamesNavigation/GamesNavigation.jsx";
 import { useMemo } from "react";
 import { useSelector } from "react-redux";
 
@@ -8,10 +9,9 @@ import {
 
 import { SportFiltersButtons } from "../../components/SportFiltersButtons/SportFiltersButtons.jsx";
 import { GamesSection } from "../../components/GamesSection/GamesSection.jsx";
-import { MainTitleComponent } from "../../../../components/MainTitleComponent/MainTitleComponent.jsx";
 import { DateItemComponent } from "../../components/DateItemComponent/DateItemComponent.jsx";
 
-import { TEXT_DATA, SPORT_FILTERS, getUpcomingDays } from "./FindGamesPage.constants.js";
+import { SPORT_FILTERS, getUpcomingDays } from "./FindGamesPage.constants.js";
 
 import style from "./FindGamesPage.module.scss";
 
@@ -32,7 +32,7 @@ export default function FindGamesPage() {
 
     return (
         <section className={style.main}>
-            <MainTitleComponent text={TEXT_DATA} />
+            <GamesNavigation />
 
             <div className={style.filter}>
                 <SportFiltersButtons filtersTypes={SPORT_FILTERS} />

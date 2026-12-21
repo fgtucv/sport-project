@@ -33,6 +33,28 @@ export async function getPastGamesService(playerId) {
     return data;
 };
 
+export async function getPlannedGamesService(playerId) {
+    const { data: rows, error: playersError } = await supabase
+        .from("game_players")
+        .select("game_id")
+        .eq("user_id", playerId);
+
+    if (playersError) throw new Error(playersError.message || "Помилка");
+    if (!rows.length) return [];
+
+    const gameIds = rows.map(({ game_id }) => game_id);
+
+    const { data, error } = await supabase
+        .from("games_with_counts")
+        .select("*")
+        .in("id", gameIds)
+        .gt("started_at", new Date().toISOString());
+
+    if (error) throw new Error(error.message || "Помилка");
+
+    return data;
+};
+
 export async function joinToGameService(playerId, gameId) {
     const { error } = await supabase
         .from('game_players')
@@ -53,16 +75,4 @@ export async function createGameService(newGame) {
     if (error) throw new Error(error.message || "Помилка");
 
     return { gameId: data, success: true };
-};
-
-export async function getMyUpcomingService(playerId) {
-    const { data, error } = await supabase
-        .from("games_with_counts")
-        .select("*, game_players!inner(user_id")
-        .eq("game_players.user_id", playerId)
-        .gt("started_at", new Date().toISOString());
-
-    if (error) throw new Error(error.message || "Помилка");
-
-    return data;
 };

@@ -5,8 +5,12 @@ import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useLocation, useParams } from "react-router-dom";
 
-import { getPastGamesThunk } from "../../redux/games/operations.js";
+import { selectUserId } from "../../redux/auth/selectors.js";
+import { getPastGamesThunk, getPlannedGamesThunk } from "../../redux/games/operations.js";
 import {
+    selectPlannedGames,
+    selectPlannedStatus,
+    selectPlannedError,
     selectPastError,
     selectPastGames,
     selectPastStatus,
@@ -16,19 +20,30 @@ export default function SingleMyEventPage() {
     const dispatch = useDispatch();
     const location = useLocation();
     const { eventId } = useParams();
-    const userId = useSelector((state) => state.auth.session?.user?.id);
-    const games = useSelector(selectPastGames);
-    const status = useSelector(selectPastStatus);
-    const error = useSelector(selectPastError);
+    const userId = useSelector(selectUserId);
+    const plannedGames = useSelector(selectPlannedGames);
+    const plannedStatus = useSelector(selectPlannedStatus);
+    const plannedError = useSelector(selectPlannedError);
+    const pastGames = useSelector(selectPastGames);
+    const pastStatus = useSelector(selectPastStatus);
+    const pastError = useSelector(selectPastError);
+
+    const matchesId = item => String(item.id) === eventId;
+    const plannedGame = plannedStatus === "succeeded" && plannedGames.find(matchesId);
+    const pastGame = pastStatus === "succeeded" && pastGames.find(matchesId);
+    const game = plannedGame || pastGame;
+    const checkPast = plannedStatus === "succeeded" && !plannedGame;
+    const status = checkPast ? pastStatus : plannedStatus;
+    const error = checkPast ? pastError : plannedError;
+    const fetchGames = checkPast ? getPastGamesThunk : getPlannedGamesThunk;
 
     useEffect(() => {
-        if (userId && status === "idle") {
-            dispatch(getPastGamesThunk(userId));
+        if (userId && !game && status === "idle") {
+            dispatch(fetchGames(userId));
         }
-    }, [dispatch, status, userId]);
+    }, [dispatch, userId, game, status, fetchGames]);
 
     const fromLocation = location.state?.from ?? "/my-events";
-    const game = games.find((game) => String(game.id) === eventId);
 
     return (
         <ContainerComponent>
@@ -36,26 +51,24 @@ export default function SingleMyEventPage() {
             <h1>Подія</h1>
 
             <section aria-label="Деталі події">
-                {(status === "idle" || status === "loading") && (
+                {!game && (status === "idle" || status === "loading") && (
                     <LoadingComponent title="Завантажуємо подію…" />
                 )}
-                {status === "failed" && (
+                {!game && status === "failed" && (
                     <ErrorComponent
                         title="Не вдалося завантажити подію"
                         error={error}
-                        onRetry={() => dispatch(getPastGamesThunk(userId))}
+                        onRetry={() => dispatch(fetchGames(userId))}
                         showHomeLink
                     />
                 )}
-                {status === "succeeded" && (
-                    game ? (
-                        <>
-                            <h2>{game.sport}</h2>
-                            <p>{new Date(game.started_at).toLocaleString("uk-UA")}</p>
-                            <p>{game.location}</p>
-                        </>
-                    ) : <p>Гра недоступна</p>
-                )}
+                {game ? (
+                    <>
+                        <h2>{game.sport}</h2>
+                        <p>{new Date(game.started_at).toLocaleString("uk-UA")}</p>
+                        <p>{game.location}</p>
+                    </>
+                ) : status === "succeeded" && <p>Гра недоступна</p>}
             </section>
         </ContainerComponent>
     );

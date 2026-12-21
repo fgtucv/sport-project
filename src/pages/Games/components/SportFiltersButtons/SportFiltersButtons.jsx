@@ -10,8 +10,6 @@ export const SportFiltersButtons = ({ filtersTypes }) => {
 
     const sport = useSelector(selectUpcomingFilters).sport;
 
-    console.log(sport)
-
     return (
         <div className={style.filterButtons} role="group" aria-label="Вид спорту">
             {filtersTypes.map((item) => (
