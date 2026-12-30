@@ -1,0 +1,39 @@
+@use "../../../../style/variables/colors" as *;
+
+.page {
+    display: grid;
+    gap: 20px;
+    color: $title-color;
+    font-size: 14px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+
+    h1 { font-size: clamp(24px, 3vw, 32px); line-height: 1.2; }
+    h2 { font-size: 18px; margin-bottom: 12px; }
+    dl, dd { margin: 0; }
+    dt, p { font-size: 13px; color: $muted-color; }
+    p { margin-top: 6px; }
+}
+
+.stack section {
+    background: $surface-color;
+    border: 1px solid #e8edf3;
+    border-radius: 14px;
+    padding: 18px 22px;
+}
+
+.columns, .stack {
+    display: grid;
+    gap: 16px;
+}
+
+.columns { grid-template-columns: 2fr 1fr; gap: 20px; }
+.stack { grid-template-rows: auto 1fr auto; }
+
+@media (max-width: 800px) {
+    .columns { grid-template-columns: 1fr; gap: 16px; }
+}
+
+@media (max-width: 540px) {
+    .stack section { padding: 16px; }
+}

@@ -1,0 +1,11 @@
+@use "../../../../style/variables/colors" as *;
+
+.info {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 12px;
+}
+
+@media (max-width: 540px) {
+    .info { grid-template-columns: 2fr 3fr; }
+}

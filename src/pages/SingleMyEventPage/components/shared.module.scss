@@ -1,0 +1,21 @@
+@use "../../../style/variables/colors" as *;
+
+.row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    h2 { margin: 0; }
+    > span:not(.status) { font-size: 13px; color: $muted-color; }
+}
+
+.status {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+    color: $success-text-color;
+    background: $success-surface-color;
+}

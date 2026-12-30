@@ -1,6 +1,9 @@
 import { ContainerComponent } from "../../components/ContainerComponent/ContainerComponent.jsx";
 import { LoadingComponent } from "../../components/LoadingComponent/LoadingComponent.jsx";
 import { ErrorComponent } from "../../components/ErrorComponent/ErrorComponent.jsx";
+import { ArrowLeft } from "lucide-react";
+import { GameDetails } from "./components/GameDetails/GameDetails.jsx";
+import style from "./SingleMyEventPage.module.scss";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useLocation, useParams } from "react-router-dom";
@@ -47,8 +50,9 @@ export default function SingleMyEventPage() {
 
     return (
         <ContainerComponent>
-            <Link to={fromLocation}>Назад</Link>
-            <h1>Подія</h1>
+            <Link className={style.back} to={fromLocation}>
+                <ArrowLeft size={16} aria-hidden="true" /> Назад до ігор
+            </Link>
 
             <section aria-label="Деталі події">
                 {!game && (status === "idle" || status === "loading") && (
@@ -63,11 +67,7 @@ export default function SingleMyEventPage() {
                     />
                 )}
                 {game ? (
-                    <>
-                        <h2>{game.sport}</h2>
-                        <p>{new Date(game.started_at).toLocaleString("uk-UA")}</p>
-                        <p>{game.location}</p>
-                    </>
+                    <GameDetails game={game} userId={userId} />
                 ) : status === "succeeded" && <p>Гра недоступна</p>}
             </section>
         </ContainerComponent>

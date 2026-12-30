@@ -1,0 +1,17 @@
+@use "../../../../style/variables/colors" as *;
+
+.levels {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(3, 1fr);
+    dd { margin-top: 8px; font-weight: 700; }
+}
+
+@media (max-width: 540px) {
+    .levels {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        div { display: flex; justify-content: space-between; gap: 8px; }
+        dd { margin: 0; }
+    }
+}

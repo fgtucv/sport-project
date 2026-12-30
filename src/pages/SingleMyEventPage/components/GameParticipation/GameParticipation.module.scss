@@ -1,0 +1,16 @@
+@use "../../../../style/variables/colors" as *;
+
+.leave {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    justify-content: center;
+    width: 100%;
+    margin-top: 14px;
+    border: 1px solid $danger-surface-color;
+    border-radius: 10px;
+    padding: 12px;
+    color: $danger-text-color;
+    font-weight: 600;
+    &:hover { background: $danger-surface-color; }
+}

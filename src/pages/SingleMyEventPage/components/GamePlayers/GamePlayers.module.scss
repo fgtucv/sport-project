@@ -1,0 +1,10 @@
+@use "../../../../style/variables/colors" as *;
+
+.retry {
+    display: flex;
+    width: fit-content;
+    margin-top: 8px;
+    font-weight: 600;
+    color: $accent-color;
+    &:hover { text-decoration: underline; }
+}

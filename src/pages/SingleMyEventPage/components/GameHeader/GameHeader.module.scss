@@ -1,0 +1,17 @@
+@use "../../../../style/variables/colors" as *;
+
+.tags {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    span { background: $hover-surface-color; color: $description-color; }
+    span:first-child { background: $accent-surface-color; color: $accent-color; }
+}
+
+.tags span {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 20px;
+}

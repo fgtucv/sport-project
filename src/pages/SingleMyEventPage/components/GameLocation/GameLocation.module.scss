@@ -1,0 +1,12 @@
+@use "../../../../style/variables/colors" as *;
+
+.map {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    margin-top: 8px;
+    font-weight: 600;
+    color: $accent-color;
+    &:hover { text-decoration: underline; }
+}
