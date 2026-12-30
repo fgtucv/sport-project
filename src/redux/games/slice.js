@@ -1,6 +1,11 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-import { getUpcomingGamesThunk, getPastGamesThunk, getPlannedGamesThunk } from "./operations.js";
+import {
+    getUpcomingGamesThunk,
+    getPastGamesThunk,
+    getPlannedGamesThunk,
+    leaveFromGameThunk
+} from "./operations.js";
 
 const initialState = {
     upcoming: {
@@ -85,9 +90,17 @@ const gamesSlice = createSlice({
                 planned.status = 'succeeded'
             })
             .addCase(getPlannedGamesThunk.rejected, ({ planned }, { error, meta }) => {
-                if (planned.requestId !== meta.requestId) return
+                if (planned.requestId !== meta.requestId) return;
                 planned.error = error.message || "Не вдалося завантажити ігри"
                 planned.status = 'failed'
+            })
+
+            .addCase(leaveFromGameThunk.fulfilled, ({ planned }, { meta }) => {
+                if (planned.userId !== meta.arg.userId) return;
+
+                planned.games = planned.games.filter(
+                    game => game.id !== meta.arg.gameId
+                )
             })
     },
 });

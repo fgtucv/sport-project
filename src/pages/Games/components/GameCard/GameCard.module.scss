@@ -20,3 +20,23 @@
         gap: 12px;
     }
 }
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+}
+
+.leave {
+    padding: 10px 16px;
+    border: 1px solid $danger-text-color;
+    border-radius: 20px;
+    background: $danger-surface-color;
+    color: $danger-text-color;
+    font-size: 14px;
+    font-weight: 700;
+    // cursor: not-allowed;
+    opacity: 0.65;
+}

@@ -3,7 +3,8 @@ import { createAsyncThunk } from "@reduxjs/toolkit";
 import {
     getUpcomingGamesService,
     getPastGamesService,
-    getPlannedGamesService
+    getPlannedGamesService,
+    leaveFromGameService
 } from "../../api/services/games.js";
 
 export const getUpcomingGamesThunk = createAsyncThunk("games/getGamesThunk", () => {
@@ -17,3 +18,9 @@ export const getPastGamesThunk = createAsyncThunk("games/getPastGamesThunk", (pl
 export const getPlannedGamesThunk = createAsyncThunk("games/getPlannedGamesThunk", (playerId) => {
     return getPlannedGamesService(playerId);
 });
+
+export const leaveFromGameThunk = createAsyncThunk("games/leaveFromGameThunk",
+    ({ gameId, userId }) => {
+        return leaveFromGameService(gameId, userId)
+    }
+)

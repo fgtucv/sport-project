@@ -6,7 +6,9 @@ import {
     selectPlannedGames,
     selectPlannedStatus,
     selectPlannedError,
+    // selectPlannedWakeStatus
 } from "../../../../redux/games/selectors.js";
+// import { setWakeStatus } from "../../../../redux/games/slice.js";
 import { LoadingComponent } from "../../../../components/LoadingComponent/LoadingComponent.jsx";
 import { ErrorComponent } from "../../../../components/ErrorComponent/ErrorComponent.jsx";
 import { GamesNavigation } from "../../components/GamesNavigation/GamesNavigation.jsx";
@@ -15,10 +17,12 @@ import { GamesPerDaysList } from "./components/GamesPerDaysList/GamesPerDaysList
 import style from "./MyGamesPage.module.scss";
 
 export default function MyGamesPage() {
-    const userId = useSelector(selectUserId);
     const dispatch = useDispatch();
+
+    const userId = useSelector(selectUserId);
     const games = useSelector(selectPlannedGames);
     const status = useSelector(selectPlannedStatus);
+    // const wakeStatus = useSelector(selectPlannedWakeStatus);
     const error = useSelector(selectPlannedError);
     const count = status === "succeeded" ? games.length : undefined;
 

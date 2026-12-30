@@ -76,3 +76,13 @@ export async function createGameService(newGame) {
 
     return { gameId: data, success: true };
 };
+
+export async function leaveFromGameService(gameId, playerId) {
+    const { error, count } = await supabase
+        .from("game_players")
+        .delete({ count: "exact" })
+        .eq("game_id", gameId).eq("user_id", playerId);
+
+    if (error) throw new Error(error.message || "Не вдалося покинути гру");
+    if (count === 0) throw new Error("Не вдалося покинути гру");
+};
