@@ -2,7 +2,7 @@ import { ContainerComponent } from "../../components/ContainerComponent/Containe
 
 import style from "./LoadingPage.module.scss";
 
-export function LoadingPage() {
+export function LoadingPage({ title = "Завантаження...", text = "Зачекайте, ми готуємо ваші матчі та статистику" }) {
     return (
         <section className={style.loading} role="status" aria-live="polite">
             <ContainerComponent>
@@ -15,8 +15,8 @@ export function LoadingPage() {
                     <span className={style.dot} />
                 </div>
 
-                <h1 className={style.title}>Завантаження...</h1>
-                <p className={style.text}>Зачекайте, ми готуємо ваші матчі та статистику</p>
+                <h1 className={style.title}>{title}</h1>
+                <p className={style.text}>{text}</p>
 
                 <div className={style.progress} aria-hidden="true">
                     <div className={style.progressBar} />

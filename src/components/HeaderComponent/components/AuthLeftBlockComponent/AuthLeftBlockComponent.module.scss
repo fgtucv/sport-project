@@ -1,14 +1,21 @@
 @use "../../../../style/variables/colors" as *;
-@use "../../../../style/variables/mixins" as *;
 
-.avatarDiv {
-    width: fit-content;
-    height: fit-content;
-    border: 2.5px $border-color solid;
-    overflow: hidden;
+.account {
+    position: relative;
+}
+
+.avatarButton {
+    display: block;
+    border: 2.5px solid $border-color;
+    background: $surface-color;
     cursor: pointer;
-        border-radius: 50%;
+    border-radius: 50%;
     padding: 3px;
+
+    &:hover,
+    &[aria-expanded="true"] {
+        border-color: $accent-color;
+    }
 }
 
 .avatar {
@@ -19,14 +26,35 @@
     display: block;
 }
 
-.list {
-    @include flex-center;
-    gap: 16px;
+.dropdown {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 10px);
+    right: 0;
+    min-width: 150px;
+    padding: 6px;
+    background: $surface-color;
+    border: 1px solid $border-color;
+    border-radius: 14px;
+    box-shadow: 0 8px 24px rgba($shadow-color, 0.1);
 }
 
-.item {
-    &>a {
-        display: flex;
-        align-items: center;
+.signOut {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: $danger-text-color;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+        background: $danger-surface-color;
     }
 }

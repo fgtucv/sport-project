@@ -1,11 +1,12 @@
 import { createSlice } from "@reduxjs/toolkit";
 
-import { getProfileThunk } from "./operations.js";
+import { getProfileThunk, signOutThunk } from "./operations.js";
 
 const initialState = {
     profile: null,
     session: null,
     initialized: false,
+    isSigningOut: false,
 
     profileError: null,
     profileStatus: "idle", // 'idle' | 'loading' | 'succeeded' | 'failed'
@@ -28,6 +29,13 @@ const authSlice = createSlice({
     },
     extraReducers: (builder) => {
         builder
+            .addCase(signOutThunk.pending, (state) => {
+                state.isSigningOut = true;
+            })
+            .addCase(signOutThunk.fulfilled, () => ({ ...initialState, initialized: true }))
+            .addCase(signOutThunk.rejected, (state) => {
+                state.isSigningOut = false;
+            })
             .addCase(getProfileThunk.pending, (state) => {
                 state.profileStatus = "loading"
                 state.profileError = null
