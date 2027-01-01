@@ -1,9 +1,9 @@
 {
   "files": {
     "main.css": "/sport-project/static/css/main.69ae4d58.css",
-    "main.js": "/sport-project/static/js/main.07fadd76.js",
+    "main.js": "/sport-project/static/js/main.c3b01fd7.js",
     "static/css/922.52f05849.chunk.css": "/sport-project/static/css/922.52f05849.chunk.css",
-    "static/js/922.3b9bd968.chunk.js": "/sport-project/static/js/922.3b9bd968.chunk.js",
+    "static/js/922.65f74728.chunk.js": "/sport-project/static/js/922.65f74728.chunk.js",
     "static/js/648.a36944ae.chunk.js": "/sport-project/static/js/648.a36944ae.chunk.js",
     "static/css/890.6ba7b8f7.chunk.css": "/sport-project/static/css/890.6ba7b8f7.chunk.css",
     "static/js/890.c08cec42.chunk.js": "/sport-project/static/js/890.c08cec42.chunk.js",
@@ -25,9 +25,9 @@
     "index.html": "/sport-project/index.html",
     "static/media/userNotFound.svg": "/sport-project/static/media/userNotFound.8e4fbd06f6d260456c4118c521f52c1f.svg",
     "main.69ae4d58.css.map": "/sport-project/static/css/main.69ae4d58.css.map",
-    "main.07fadd76.js.map": "/sport-project/static/js/main.07fadd76.js.map",
+    "main.c3b01fd7.js.map": "/sport-project/static/js/main.c3b01fd7.js.map",
     "922.52f05849.chunk.css.map": "/sport-project/static/css/922.52f05849.chunk.css.map",
-    "922.3b9bd968.chunk.js.map": "/sport-project/static/js/922.3b9bd968.chunk.js.map",
+    "922.65f74728.chunk.js.map": "/sport-project/static/js/922.65f74728.chunk.js.map",
     "648.a36944ae.chunk.js.map": "/sport-project/static/js/648.a36944ae.chunk.js.map",
     "890.6ba7b8f7.chunk.css.map": "/sport-project/static/css/890.6ba7b8f7.chunk.css.map",
     "890.c08cec42.chunk.js.map": "/sport-project/static/js/890.c08cec42.chunk.js.map",
@@ -48,6 +48,6 @@
   },
   "entrypoints": [
     "static/css/main.69ae4d58.css",
-    "static/js/main.07fadd76.js"
+    "static/js/main.c3b01fd7.js"
   ]
 }
