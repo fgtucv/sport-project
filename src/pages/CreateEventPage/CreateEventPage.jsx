@@ -1,12 +1,9 @@
 import { LoadingComponent } from "../../components/LoadingComponent/LoadingComponent.jsx";
 import { ErrorComponent } from "../../components/ErrorComponent/ErrorComponent.jsx";
-
 import { useDispatch, useSelector } from "react-redux";
-
 import { toast } from "sonner";
-
+import { selectAuthSession } from "../../redux/auth/selectors.js";
 import { createEventThunk } from "../../redux/create/operations.js";
-
 import EventTypeSectionComponent from "./components/EventTypeSectionComponent/EventTypeSectionComponent.jsx";
 import SportLevelSectionComponent from "./components/SportLevelSectionComponent/SportLevelSectionComponent.jsx";
 import DetailsSectionComponent from "./components/DetailsSectionComponent/DetailsSectionComponent.jsx";
@@ -17,7 +14,8 @@ import styles from "./CreateEventPage.module.scss";
 
 export default function CreateEventPage() {
   const dispatch = useDispatch();
-  const session = useSelector((state) => state.auth.session);
+
+  const session = useSelector(selectAuthSession);
   const { status, error, playersError } = useSelector((state) => state.create);
 
   const handleSubmit = async (event) => {
@@ -25,12 +23,12 @@ export default function CreateEventPage() {
 
     if (!session || status === "loading") return;
 
-    const result = await dispatch(createEventThunk());
-    if (createEventThunk.fulfilled.match(result)) {
-      toast.success("Ви успішно створили гру");
-      if (!result.payload.playersError && result.payload.playersAdded) {
-        toast.success("Всіх гравців успішно додано");
-      }
+    try {
+      await dispatch(createEventThunk(session.user.id));
+
+      toast.success("Гру успішно створено");
+    } catch (error) {
+      toast.error(error)
     }
   };
 

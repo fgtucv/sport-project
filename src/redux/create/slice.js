@@ -43,16 +43,16 @@ const createEventSlice = createSlice({
         setStrict: (state, { payload }) => { state.form.strict_level = payload },
 
         addPlayerAction: (state, { payload }) => {
-            state.players = [...state.players, { id: payload.id, nickname: payload.nickname, team: null}]
+            state.players = [...state.players, { id: payload.id, nickname: payload.nickname, team: null }]
         },
         deletePlayerAction: (state, { payload }) => {
             state.players = state.players.filter((p) => p.nickname !== payload)
         },
         changePlayerAction: (state, { payload }) => {
             const newPlayers = state.players.map((p) => {
-                if ( p.nickname !== payload.nickname ) return p;
+                if (p.nickname !== payload.nickname) return p;
 
-                return { ...p, team: payload.team }; 
+                return { ...p, team: payload.team };
             })
 
             state.players = newPlayers
@@ -65,9 +65,10 @@ const createEventSlice = createSlice({
                 state.error = null;
                 state.playersError = null;
             })
-            .addCase(createEventThunk.fulfilled, (state, { payload }) => {
+            .addCase(createEventThunk.fulfilled, (state) => {
+                state.form = initialFormState;
+                state.players = [];
                 state.status = "succeeded";
-                state.playersError = payload.playersError;
             })
             .addCase(createEventThunk.rejected, (state, { error }) => {
                 state.status = "failed";

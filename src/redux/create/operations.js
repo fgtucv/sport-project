@@ -1,7 +1,6 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 
 import { createGameService } from "../../api/services/games.js";
-import { addPaleyerSrvice } from "../../api/services/players.js";
 
 function toTimestampTz(date, time) {
     if (!date || !time) return undefined;
@@ -11,13 +10,11 @@ function toTimestampTz(date, time) {
     return new Date(year, month - 1, day, hours, minutes).toISOString();
 }
 
-export const createEventThunk = createAsyncThunk("create/submitEvent", async (_, { getState }) => {
-    const { auth, create } = getState();
-    const hostId = auth.session?.user?.id;
-    if (!hostId) throw new Error("Увійдіть, щоб створити гру");
-
+export const createEventThunk = createAsyncThunk("create/submitEvent", (hostId, { getState }) => {
+    const { create } = getState();
     const { form, players } = create;
-    const { gameId } = await createGameService({
+
+    return  createGameService({
         host_id: hostId,
         sport: form.sport,
         type: form.type,
@@ -30,19 +27,5 @@ export const createEventThunk = createAsyncThunk("create/submitEvent", async (_,
         max_players: form.max_players,
         level_min: form.level_min,
         strict_level: form.strict_level,
-    });
-
-    if (players.length === 0) return { playersAdded: false, playersError: null };
-
-    try {
-        await addPaleyerSrvice(players, gameId.id);
-        return { playersAdded: true, playersError: null };
-    } catch (error) {
-        return {
-            playersAdded: false,
-            playersError: error.message ?? "Не вдалося додати гравців",
-        };
-    }
-}, {
-    condition: (_, { getState }) => getState().create.status !== "loading",
+    }, players.map(player => player.id));
 });
