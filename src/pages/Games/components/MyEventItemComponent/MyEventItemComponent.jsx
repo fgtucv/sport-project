@@ -1,3 +1,4 @@
+import { AuthPrompt } from "../../../../components/AuthPrompt/AuthPrompt.jsx";
 import { LoadingComponent } from "../../../../components/LoadingComponent/LoadingComponent.jsx";
 import { ErrorComponent } from "../../../../components/ErrorComponent/ErrorComponent.jsx";
 import { useEffect } from "react";
@@ -5,6 +6,7 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 
+import { selectAuthSession } from "../../../../redux/auth/selectors.js";
 import { getGamePlayersThunk } from "../../../../redux/players/operations.js";
 import { selectGamePlayers, selectGamePlayersError, selectGamePlayersStatus } from "../../../../redux/players/selectors.js";
 
@@ -26,13 +28,17 @@ import {
 export const MyEventItemComponent = ({ obj, deleteCard }) => {
     const location = useLocation();
     const dispatch = useDispatch();
+    const session = useSelector(selectAuthSession);
+    const isAuth = !!session;
 
     const players = useSelector((s) => selectGamePlayers(s, obj.id));
     const status = useSelector((s) => selectGamePlayersStatus(s, obj.id));
     const error = useSelector((s) => selectGamePlayersError(s, obj.id));
-    const myId = useSelector((s) => s.auth.session?.user?.id);
+    const myId = session?.user?.id;
 
-    useEffect(() => { dispatch(getGamePlayersThunk(obj.id)) }, [dispatch, obj.id]);
+    useEffect(() => {
+        if (isAuth) dispatch(getGamePlayersThunk(obj.id));
+    }, [dispatch, obj.id, isAuth]);
 
     if (obj.status === "Draft") {
         return <DraftCardComponent obj={obj} deleteCard={deleteCard} />;
@@ -44,12 +50,14 @@ export const MyEventItemComponent = ({ obj, deleteCard }) => {
 
     if (!winningTeam) {
         result = "draw";
-    } else if (status === "succeeded") {
+    } else if (isAuth && status === "succeeded") {
         result = myTeam === winningTeam ? "win" : "loss";
     }
 
     let playersFeedback;
-    if (status === "idle" || status === "loading") {
+    if (!isAuth) {
+        playersFeedback = <AuthPrompt />;
+    } else if (status === "idle" || status === "loading") {
         playersFeedback = <LoadingComponent title="Завантажуємо гравців…" compact />;
     } else if (status === "failed") {
         playersFeedback = (

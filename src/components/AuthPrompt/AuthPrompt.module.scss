@@ -1,0 +1,67 @@
+@use "../../style/variables/colors" as *;
+
+.prompt {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin-block: 6px;
+    padding: 9px 11px;
+    border-radius: 12px;
+    background: $page-color;
+    border: 1px solid $accent-surface-color;
+    color: $description-color;
+    font-size: 13px;
+    line-height: 1.4;
+    text-decoration: none;
+
+    svg, strong {
+        color: $accent-color;
+    }
+
+    svg {
+        flex-shrink: 0;
+    }
+
+    &:hover, &:focus-visible {
+        background: $accent-surface-color;
+
+        strong {
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid $accent-color;
+        outline-offset: 2px;
+    }
+}
+
+.notice[data-sonner-toast][data-styled="true"] {
+    background: $surface-color;
+    border: 1px solid $accent-surface-color;
+    border-radius: 16px;
+    color: $title-color;
+    gap: 12px;
+
+    [data-icon] {
+        color: $accent-color;
+        background: $accent-surface-color;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        flex-shrink: 0;
+    }
+
+    [data-title] {
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    [data-description] {
+        color: $description-color;
+    }
+}

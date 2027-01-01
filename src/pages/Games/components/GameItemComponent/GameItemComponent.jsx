@@ -1,3 +1,4 @@
+import { showAuthPrompt } from "../../../../components/AuthPrompt/AuthPrompt.jsx";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 
@@ -69,7 +70,7 @@ export const GameItemComponent = ({ obj }) => {
 
     const joinHandlate = (gameId) => {
         if (!isAuth) {
-            toast.warning("Ви не авторизовані")
+            showAuthPrompt("Увійдіть, щоб приєднатися до гри.");
             navigate("/login")
             return
         }

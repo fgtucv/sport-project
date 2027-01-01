@@ -27,12 +27,6 @@ const RegisterPage = lazy(() => import("./pages/Authentication/pages/RegisterPag
 const StatisticPage = lazy(() => import("./pages/StatisticPage/StatisticPage.jsx"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage/NotFoundPage.jsx"));
 
-// function test() {
-//   SignInService({ email: "fgtucv947@gamil.com", password: "SuperSigma977"})
-// }
-
-// test()
-
 function App() {
   const dispatch = useDispatch();
   const userId = useSelector((state) => state.auth.session?.user?.id);
