@@ -1,97 +1,106 @@
 @use "../../../../style/variables/colors" as *;
-@use "../../../../style/variables/mixins" as *;
 
 .gameItem {
-    @include flex-column;
-    gap: 10px;
-    width: 100%;
-    min-width: 0;
-    padding: 16px;
-    background: $surface-color;
-    border: 1px solid $hover-surface-color;
-    border-radius: $radius-lg;
-    box-shadow: 0 1px 2px rgba($shadow-color, 0.04);
-}
-
-.gameHeader {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-}
-
-.gameBadges {
+    container-type: inline-size;
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
+    align-items: baseline;
+    gap: 4px 8px;
     min-width: 0;
+    padding: 12px 14px;
+    background: $surface-color;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    color: #0f172a;
+
+    &:has(.gameStrictNote) {
+        color: #8296b4;
+
+        .gameLocation, .gameBadgeSport {
+            color: inherit;
+        }
+    }
 }
 
-.gameBadge {
-    padding: 3px 8px;
-    border-radius: 6px;
-    background: $subtle-surface-color;
-    color: $description-color;
-    @include typography(11px, 600, 16px, 0.3px);
-    white-space: nowrap;
-}
-
-.gameBadgeSport {
-    color: $title-color;
-    text-transform: uppercase;
-}
-
-.gamePrice {
-    color: $title-color;
-    @include typography(20px, 700, 28px, -0.2px);
-    white-space: nowrap;
+.gameHeader, .gameBadges {
+    display: contents;
 }
 
 .gameTime {
-    margin-top: 4px;
-    color: $title-color;
-    @include typography(18px, 700, 24px);
+    order: -1;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 22px;
+}
+
+.gameBadge {
+    color: #64748b;
+    font-size: 11px;
+
+    &:not(.gameBadgeSport) {
+        order: 2;
+    }
+}
+
+.gamePrice {
+    margin-left: auto;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
 }
 
 .gameLocation {
     display: flex;
     align-items: center;
-    gap: 6px;
-    color: $description-color;
-    font-size: 13px;
+    gap: 4px;
+    order: 1;
+    flex: 1 1 55%;
+    min-width: 0;
+    color: #334155;
     font-style: normal;
-    line-height: 20px;
+    font-size: 12px;
+    line-height: 18px;
+    overflow-wrap: anywhere;
+
+    svg {
+        flex: none;
+        width: 13px;
+        height: 13px;
+        color: #64748b;
+    }
 }
 
-/* футер притиснутий донизу, щоб кнопки в різних картках були на одному рівні */
+.gameItem > div:not(.gameHeader) {
+    order: 3;
+}
+
 .gameFooter {
-    @include flex-column;
-    gap: 6px;
-    margin-top: auto;
+    display: grid;
+    justify-items: end;
+    gap: 4px;
+    margin-left: auto;
+    align-self: center;
 }
 
 .gameStrictNote {
-    color: $danger-text-color;
-    @include typography(12px, 600, 16px);
-    text-align: center;
+    color: #64748b;
+    font-size: 11px;
 }
 
 .gameJoinBtn {
-    width: 100%;
-    padding: 12px 0;
+    min-width: 106px;
+    min-height: 32px;
+    padding: 7px 14px;
     border: none;
-    border-radius: 10px;
-    background: linear-gradient(90deg, $teal-accent-color 0%, $success-bright-color 100%);
-    box-shadow: 0 6px 12px -4px rgba($success-bright-color, 0.3);
+    border-radius: 999px;
+    background: #00c961;
     color: $surface-color;
-    @include typography(14px, 600, 20px);
-    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
     cursor: pointer;
-    transition: filter 0.15s ease;
 
     &:hover:not(:disabled) {
-        filter: brightness(0.96);
+        background: $success-hover-color;
     }
 
     &:focus-visible {
@@ -100,9 +109,46 @@
     }
 
     &:disabled {
-        background: $hover-surface-color;
-        box-shadow: none;
-        color: $description-color;
+        background: $subtle-surface-color;
+        color: #64748b;
         cursor: not-allowed;
+    }
+}
+
+@media (min-width: 1024px) {
+    .gameItem {
+        padding: 18px;
+        gap: 8px 12px;
+    }
+}
+
+@container (min-width: 280px) {
+    .gameTime {
+        font-size: 21px;
+        line-height: 28px;
+    }
+
+    .gameBadge, .gameStrictNote {
+        font-size: 13px;
+    }
+
+    .gamePrice {
+        font-size: 17px;
+    }
+
+    .gameLocation {
+        font-size: 14px;
+        line-height: 22px;
+
+        svg {
+            width: 16px;
+            height: 16px;
+        }
+    }
+
+    .gameJoinBtn {
+        min-width: 124px;
+        min-height: 40px;
+        font-size: 14px;
     }
 }

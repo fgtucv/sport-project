@@ -1,17 +1,57 @@
 @use "../../../../../../style/variables/colors" as *;
-@use "../../../../../../style/variables/mixins" as *;
 
 .gamePlayers {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    margin: 8px 0 18px 0;
+    align-self: center;
     gap: 8px;
-    min-height: 40px;
+    min-width: 0;
+    min-height: 32px;
+
+    > ul {
+        flex-wrap: wrap;
+    }
+
+    > ul > li {
+        width: 25px;
+        height: 25px;
+        margin-right: 0;
+
+        & + li {
+            margin-left: -4px;
+        }
+
+        > span {
+            border: none;
+            background: #f59e0b;
+            color: $surface-color;
+            font-size: 9px;
+        }
+
+        &:nth-child(4n + 2) > span { background: #9810fa; }
+        &:nth-child(4n + 3) > span { background: #f60086; }
+        &:nth-child(4n) > span { background: #00b894; }
+    }
 }
 
 .gamePlayersCount {
-    color: $muted-color;
-    @include typography(13px, null, 20px);
+    color: #64748b;
+    font-size: 11px;
     white-space: nowrap;
+}
+
+@container (min-width: 350px) {
+    .gamePlayers > ul > li {
+        width: 32px;
+        height: 32px;
+
+        > span {
+            font-size: 11px;
+        }
+    }
+
+    .gamePlayersCount {
+        font-size: 13px;
+    }
 }
