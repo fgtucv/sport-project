@@ -1,14 +1,14 @@
 import { supabase } from "../supabase.js";
 
-export async function getGamePlayers(gameId) {
+export async function getGamesPlayersService(gamesIds) {
     const { data: players, error } = await supabase
         .from('game_players')
-        .select('user_id, team, profiles(id, nickname, avatar_url, first_name, last_name)')
-        .eq('game_id', gameId);
+        .select('game_id, user_id, team, profiles(id, nickname, avatar_url, first_name, last_name)')
+        .in('game_id', gamesIds);
 
     if (error) throw new Error(error.message || "Помилка");
 
-    return { gameId, players };
+    return players;
 };
 
 export async function cheackPlayerService(nickname) {

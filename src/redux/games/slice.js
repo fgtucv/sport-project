@@ -4,7 +4,8 @@ import {
     getUpcomingGamesThunk,
     getPastGamesThunk,
     getPlannedGamesThunk,
-    leaveFromGameThunk
+    leaveFromGameThunk,
+    // joinToGameThunk
 } from "./operations.js";
 
 const initialState = {
@@ -56,6 +57,12 @@ const gamesSlice = createSlice({
                 upcoming.error = error.message || "Не вдалося завантажити ігри"
                 upcoming.status = 'failed'
             })
+
+            // .addCase(joinToGameThunk.fulfilled, ({ upcoming }, { meta }) => {
+            //     const { gameId, playerId } = meta.arg;
+
+
+            // })
 
             .addCase(getPastGamesThunk.pending, ({ past }, { meta }) => {
                 if (past.userId !== meta.arg) past.games = []

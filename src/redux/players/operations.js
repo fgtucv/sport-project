@@ -1,7 +1,10 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
+import { getGamesPlayersService } from "../../api/services/players.js";
 
-import { getGamePlayers } from "../../api/services/players.js";
+export const getGamesPlayersThunk = createAsyncThunk(
+    "players/getGamesPlayersThunk",
+    (gameIds) => getGamesPlayersService(gameIds),
+    { condition: (gameIds) => gameIds.length > 0 }
+);
 
-export const getGamePlayersThunk = createAsyncThunk("players/getGamePlayersThunk", (gameId) => {
-    return getGamePlayers(gameId);
-});
+export const getGamePlayersThunk = (gameId) => getGamesPlayersThunk([gameId]);

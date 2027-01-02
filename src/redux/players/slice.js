@@ -1,9 +1,10 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { signOutThunk } from "../auth/operations.js";
-import { getGamePlayersThunk } from "./operations.js";
+import { getGamesPlayersThunk } from "./operations.js";
 
 const initialState = {
     playersPerGames: {},
+    requests: {},
 };
 
 const playersSlice = createSlice({
@@ -11,32 +12,33 @@ const playersSlice = createSlice({
     initialState,
     extraReducers: (builder) => {
         builder
-            .addCase(getGamePlayersThunk.pending, (state, action) => {
-                const gameId = action.meta.arg;
-                state.playersPerGames[gameId] = {
-                    players: [],
-                    status: "loading", // 'idle' | 'loading' | 'succeeded' | 'failed'
-                    error: null,
+            .addCase(getGamesPlayersThunk.pending, (state, { meta }) => {
+                for (const id of meta.arg) {
+                    state.requests[id] = { status: "loading", requestId: meta.requestId };
                 }
             })
-            .addCase(getGamePlayersThunk.fulfilled, (state, { payload }) => {
-                const { gameId, players } = payload;
+            .addCase(getGamesPlayersThunk.fulfilled, (state, { payload, meta }) => {
+                const grouped = {};
+                for (const item of payload) {
+                    (grouped[item.game_id] ??= []).push(item);
+                }
 
-                state.playersPerGames[gameId] = {
-                    players,
-                    status: "succeeded",
-                    error: null,
+                for (const id of meta.arg) {
+                    if (state.requests[id]?.requestId !== meta.requestId) continue;
+                    state.playersPerGames[id] = grouped[id] ?? [];
+                    state.requests[id] = { status: "succeeded" };
                 }
             })
-            .addCase(getGamePlayersThunk.rejected, (state, { meta, error }) => {
-                state.playersPerGames[meta.arg] = {
-                    players: [],
-                    status: "failed",
-                    error: error.message ?? "Не вдалося завантажити гравців",
-                };
+            .addCase(getGamesPlayersThunk.rejected, (state, { error, meta }) => {
+                for (const id of meta.arg) {
+                    if (state.requests[id]?.requestId !== meta.requestId) continue;
+                    state.requests[id] = {
+                        status: "failed",
+                        error: error.message ?? "Не вдалося завантажити гравців",
+                    };
+                }
             })
-
-            .addCase(signOutThunk.fulfilled, () => initialState)
+            .addCase(signOutThunk.fulfilled, () => initialState);
     },
 });
 

@@ -1,14 +1,10 @@
-import { showAuthPrompt } from "../../../../components/AuthPrompt/AuthPrompt.jsx";
 import { useNavigate } from "react-router-dom";
-import { useSelector } from "react-redux";
-
+import { useSelector, useDispatch } from "react-redux";
 import { toast } from "sonner";
 import { MapPin } from "lucide-react";
-
-import { joinToGameService } from "../../../../api/services/games.js";
-
+import { joinToGameThunk } from "../../../../redux/games/operations.js";
+import { showAuthPrompt } from "../../../../components/AuthPrompt/AuthPrompt.jsx";
 import { GamePlayersComponent } from "./components/GamePlayersComponent/GamePlayersComponent.jsx";
-
 import style from "./GameItemComponent.module.scss";
 
 const SPORT_LABELS = {
@@ -29,6 +25,7 @@ const formatCourt = (court) => {
 };
 
 export const GameItemComponent = ({ obj }) => {
+    const dispatch = useDispatch();
     const navigate = useNavigate();
 
     const myLevel = useSelector((s) => s.auth.profile?.level);
@@ -52,19 +49,11 @@ export const GameItemComponent = ({ obj }) => {
 
     const loadingJoin = async (playerId, gameId) => {
         try {
-            const result = await joinToGameService(playerId, gameId)
+            await dispatch(joinToGameThunk({ playerId, gameId })).unwrap();
 
-            if (result && result.success) {
-                toast.success("Ви успішно доєдналися")
-            }
-
+            toast.success("Ви успішно доєдналися")
         } catch (error) {
-            if (error.code === '23505') {
-                toast.error("Помилка", { description: "Ви вже доєднані до гри" })
-                return
-            }
-
-            toast.error("Помилка не вдалось приєднатись")
+            toast.error(error?.message ?? "Не вдалося приєднатися до гри");
         }
     };
 

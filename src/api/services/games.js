@@ -60,19 +60,16 @@ export async function joinToGameService(playerId, gameId) {
         .from('game_players')
         .insert({ game_id: gameId, user_id: playerId });
 
-    if (error) throw new Error(error.message || "Помилка");
-
-    return { success: true };
+    if (error?.code === "23505") throw new Error("Ви вже доєднані до цієї гри");
+    if (error) throw new Error(error.message || "Невідома помилка");
 };
 
 export async function createGameService(newGame, playersIds) {
-    const { data: gameId, error } = await supabase.rpc("create_game",
+    const { error } = await supabase.rpc("create_game",
         { p_game: newGame, p_player_ids: playersIds });
 
     if (error?.code === "PZ001") throw new Error("Не вдалося додати всіх гравців. Гру не створено.")
     if (error) throw new Error(error.message ?? "Невідома помилка");
-
-    return gameId;
 };
 
 export async function leaveFromGameService(gameId, playerId) {

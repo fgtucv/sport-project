@@ -28,4 +28,4 @@ export const selectUpcomingVisibleGames = createSelector(
 
         return visibleGames;
     }
-)
+);
