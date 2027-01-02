@@ -1,6 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-
-
+import { signOutThunk } from "../auth/operations.js";
 import { createEventThunk } from "./operations.js";
 
 const initialFormState = {
@@ -73,7 +72,8 @@ const createEventSlice = createSlice({
             .addCase(createEventThunk.rejected, (state, { error }) => {
                 state.status = "failed";
                 state.error = error.message ?? "Не вдалося створити гру";
-            });
+            })
+            .addCase(signOutThunk.fulfilled, () => initialState)
     },
 });
 

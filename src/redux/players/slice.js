@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-
+import { signOutThunk } from "../auth/operations.js";
 import { getGamePlayersThunk } from "./operations.js";
 
 const initialState = {
@@ -35,6 +35,8 @@ const playersSlice = createSlice({
                     error: error.message ?? "Не вдалося завантажити гравців",
                 };
             })
+
+            .addCase(signOutThunk.fulfilled, () => initialState)
     },
 });
 

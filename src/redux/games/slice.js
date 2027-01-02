@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-
+import { signOutThunk } from "../auth/operations.js";
 import {
     getUpcomingGamesThunk,
     getPastGamesThunk,
@@ -102,6 +102,8 @@ const gamesSlice = createSlice({
                     game => game.id !== meta.arg.gameId
                 )
             })
+
+            .addCase(signOutThunk.fulfilled, () => initialState)
     },
 });
 
